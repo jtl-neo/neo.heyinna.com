@@ -55,9 +55,16 @@ const rawProjects: Project[] = [
         role: '個人專案',
         period: '2026.11.22',
         tags: [],
-        summary: '為婚禮會場開發拍照互動裝置。',
+        summary: '為婚禮會場開發拍照互動裝置，拍完可當場列印帶走。',
         ownership: 'personal',
         featured: false,
+        description:
+            '賓客希望留下一張可以帶走的合照。這件個人專案為婚禮會場做了一套拍照裝置：攝影機拍攝來賓，電視同時顯示即時畫面與參考姿勢，來賓用平板操作並按下快門。拍完後立刻在現場列印，照片附有 QR code，掃描即可儲存數位檔。',
+        highlights: [
+            '電視顯示即時畫面與參考姿勢',
+            '平板操作拍攝',
+            '現場立即列印，附 QR code 儲存數位照片',
+        ],
     },
     {
         id: 'crowd-density',

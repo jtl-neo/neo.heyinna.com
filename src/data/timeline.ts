@@ -159,7 +159,7 @@ const rawTimeline: TimelineEntry[] = [
         sortDate: 202611,
         title: '婚禮會場拍照互動裝置',
         category: 'freelance',
-        description: '個人專案。為婚禮會場開發拍照互動裝置。',
+        description: '個人專案。為婚禮會場開發拍照互動裝置，拍完可當場列印帶走。',
         link: 'wedding-photo-booth',
     },
 ];
