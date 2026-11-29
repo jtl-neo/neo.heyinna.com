@@ -1,17 +1,9 @@
-import { useState } from 'react';
-import { useParams, Link, Navigate } from 'react-router-dom';
-import { projects } from '../data/projects';
-import type { ProjectLink } from '../data/projects';
-import Contact from '../components/Contact';
-
-const linkIcons: Record<ProjectLink['type'], string> = {
-    github: '⟨/⟩',
-    youtube: '▶',
-    website: '🌐',
-    demo: '🚀',
-    paper: '📄',
-    other: '🔗',
-};
+import { useEffect, useRef, useState } from 'react';
+import { Link, Navigate, useParams } from 'react-router-dom';
+import { projects, type ProjectLink } from '../data/projects';
+import InlineList from '../components/InlineList';
+import Prose from '../components/Prose';
+import { displayDate, publicUrl, tidyCopy, titleText, youtubeId } from '../utils/format';
 
 const linkLabels: Record<ProjectLink['type'], string> = {
     github: 'GitHub',
@@ -22,268 +14,258 @@ const linkLabels: Record<ProjectLink['type'], string> = {
     other: 'Link',
 };
 
-const getYoutubeVideoId = (url: string) => {
-    const match = url.match(/(?:youtu\.be\/|youtube\.com\/(?:embed\/|v\/|shorts\/|watch\?v=|watch\?.+&v=))([^&?]+)/);
-    return match ? match[1] : null;
-};
-
 export default function ProjectDetail() {
     const { id } = useParams<{ id: string }>();
-    const project = projects.find((p) => p.id === id);
-    const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+    const project = projects.find((item) => item.id === id);
+    const [lightbox, setLightbox] = useState<number | null>(null);
+    const closeRef = useRef<HTMLButtonElement>(null);
+    const openerRef = useRef<HTMLElement | null>(null);
 
-    if (!project) {
-        return <Navigate to="/projects" replace />;
-    }
+    useEffect(() => {
+        if (!project) return;
+        document.title = `${project.title} — 林敬棠 Neo Lin`;
+        const description = document.querySelector('meta[name="description"]');
+        const previous = description?.getAttribute('content');
+        description?.setAttribute('content', project.summary);
+        return () => {
+            document.title = '林敬棠 Neo Lin — 互動工程師';
+            if (previous) description?.setAttribute('content', previous);
+        };
+    }, [project]);
 
-    const youtubeLinks = project.links?.filter(link => link.type === 'youtube') || [];
+    const images = project?.gallery ?? [];
+    const open = lightbox !== null && images[lightbox] !== undefined;
 
-    type GalleryItem = {
-        type: 'image' | 'youtube';
-        src: string;
-        videoId?: string;
-        alt?: string;
-        caption?: string;
-    };
+    useEffect(() => {
+        if (!open) return;
+        closeRef.current?.focus();
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            openerRef.current?.focus();
+        };
+    }, [open]);
 
-    const galleryItems: GalleryItem[] = [
-        ...youtubeLinks.map(link => {
-            const videoId = getYoutubeVideoId(link.url);
-            return {
-                type: 'youtube' as const,
-                src: link.url,
-                videoId: videoId || undefined,
-                caption: link.label
+    useEffect(() => {
+        if (lightbox === null) return;
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setLightbox(null);
+            if (event.key === 'ArrowRight') {
+                setLightbox((current) =>
+                    current === null ? current : Math.min(current + 1, images.length - 1),
+                );
             }
-        }),
-        ...(project.gallery || []).map(img => ({
-            type: 'image' as const,
-            src: img.src,
-            alt: img.alt,
-            caption: img.caption
-        }))
-    ];
+            if (event.key === 'ArrowLeft') {
+                setLightbox((current) => (current === null ? current : Math.max(current - 1, 0)));
+            }
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [lightbox, images.length]);
 
-    const hasGallery = galleryItems.length > 0;
+    if (!project) return <Navigate to="/projects" replace />;
+
+    const index = projects.findIndex((item) => item.id === project.id);
+    const previous = index > 0 ? projects[index - 1] : undefined;
+    const next = index < projects.length - 1 ? projects[index + 1] : undefined;
+    const videos = (project.links ?? []).filter((link) => link.type === 'youtube' && youtubeId(link.url));
+    const currentImage = lightbox !== null ? images[lightbox] : undefined;
 
     return (
-        <>
-            <div className="project-detail">
-                <div className="container">
-                    <Link to="/projects" className="project-detail-back">
-                        ← 返回所有專案
-                    </Link>
-
-                    <div className="project-detail-header fade-in-up">
-                        <h1>{project.title}</h1>
-                        <div className="project-card-subtitle">{project.subtitle}</div>
-
-                        <div className="project-detail-meta">
-                            <div className="project-detail-meta-item">
-                                <span className="project-detail-meta-label">角色</span>
-                                <span className="project-detail-meta-value">{project.role}</span>
-                            </div>
-                            <div className="project-detail-meta-item">
-                                <span className="project-detail-meta-label">時間</span>
-                                <span className="project-detail-meta-value">{project.period}</span>
-                            </div>
-                        </div>
-
-                        <div className="project-detail-tags">
-                            {project.tags.map((tag) => (
-                                <span className="tag" key={tag}>{tag}</span>
-                            ))}
-                        </div>
-
-                        {/* External Links */}
-                        {project.links && project.links.length > 0 && (
-                            <div className="project-links">
-                                {project.links.map((link, i) => (
-                                    <a
-                                        key={i}
-                                        href={link.url}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className={`project-link-btn project-link-${link.type}`}
-                                    >
-                                        <span className="project-link-icon">{linkIcons[link.type]}</span>
-                                        {link.label || linkLabels[link.type]}
-                                    </a>
-                                ))}
-                            </div>
-                        )}
+        <article className="detail">
+            <div className="wrap">
+                <Link to="/projects" className="back">
+                    ← 全部作品
+                </Link>
+                <header>
+                    <p className="detail-meta">
+                        <span>
+                            角色
+                            <strong>{project.role}</strong>
+                        </span>
+                        <span>
+                            時間
+                            <strong>{displayDate(project.period)}</strong>
+                        </span>
+                    </p>
+                    <h1 className="detail-title">{titleText(project.title)}</h1>
+                    <p className="subtitle" lang="en">{titleText(project.subtitle)}</p>
+                    <div className="detail-tags">
+                        <InlineList items={project.tags} />
                     </div>
+                </header>
 
-                    {/* Gallery */}
-                    {hasGallery && (
-                        <div className="project-gallery">
-                            <h2>📸 專案圖庫 {galleryItems.length > 1 ? `(${galleryItems.length})` : ''}</h2>
-                            <div className={`gallery-grid ${galleryItems.length > 1 ? 'gallery-grid-multi' : 'gallery-grid-single'}`}>
-                                {galleryItems.map((item, i) => (
-                                    <div
-                                        key={i}
-                                        className={`gallery-item ${item.type === 'youtube' ? 'gallery-item-video' : ''} ${i === 0 && galleryItems.length > 2 ? 'gallery-item-featured' : ''}`}
-                                        onClick={() => item.type === 'image' && setLightboxIndex(i)}
-                                    >
-                                        {item.type === 'youtube' && item.videoId ? (
-                                            <iframe
-                                                src={`https://www.youtube.com/embed/${item.videoId}`}
-                                                title={item.caption || "YouTube video player"}
-                                                frameBorder="0"
-                                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                                                allowFullScreen
-                                                className="gallery-video-iframe"
-                                            ></iframe>
-                                        ) : (
-                                            <img
-                                                src={`${import.meta.env.BASE_URL}${item.src}`}
-                                                alt={item.alt || item.caption || project.title}
-                                                loading="lazy"
-                                            />
-                                        )}
-                                        {item.caption && item.type === 'image' && (
-                                            <div className="gallery-caption">{item.caption}</div>
-                                        )}
+                {(images.length > 0 || videos.length > 0) && (
+                    <div className="detail-media">
+                        {images.map((image, imageIndex) => (
+                            <figure className="media" key={image.src}>
+                                <button
+                                    type="button"
+                                    className="media-zoom"
+                                    aria-label={`放大檢視${image.caption ? `：${image.caption}` : ''}`}
+                                    onClick={(event) => {
+                                        openerRef.current = event.currentTarget;
+                                        setLightbox(imageIndex);
+                                    }}
+                                >
+                                    <img
+                                        src={publicUrl(image.src)}
+                                        alt={image.alt || image.caption || project.title}
+                                        loading={imageIndex === 0 ? 'eager' : 'lazy'}
+                                        decoding="async"
+                                    />
+                                </button>
+                                <figcaption>
+                                    <span>{image.caption || image.alt || project.title}</span>
+                                    <span className="zoom-hint">點擊放大</span>
+                                </figcaption>
+                            </figure>
+                        ))}
+                        {videos.map((video) => {
+                            const videoId = youtubeId(video.url);
+                            if (!videoId) return null;
+                            const label = video.label || project.title;
+                            return (
+                                <figure className="media video-shot" key={video.url}>
+                                    <div className="video-frame">
+                                        <iframe
+                                            src={`https://www.youtube.com/embed/${videoId}`}
+                                            title={label}
+                                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                            allowFullScreen
+                                            loading="lazy"
+                                        />
                                     </div>
+                                    <figcaption>{label}</figcaption>
+                                </figure>
+                            );
+                        })}
+                    </div>
+                )}
+
+                <div className="detail-copy">
+                    <section>
+                        <h2>專案概述</h2>
+                        <Prose text={project.description || project.summary} />
+                    </section>
+
+                    {project.architecture && project.architecture.length > 0 && (
+                        <section>
+                            <h2>系統架構與實現</h2>
+                            <ol className="blocks">
+                                {project.architecture.map((block) => (
+                                    <li key={block.title}>
+                                        <h3>{block.title}</h3>
+                                        <p>{tidyCopy(block.content)}</p>
+                                    </li>
                                 ))}
-                            </div>
-                        </div>
+                            </ol>
+                        </section>
                     )}
 
-                    {/* Lightbox */}
-                    {lightboxIndex !== null && galleryItems[lightboxIndex]?.type === 'image' && (
-                        <div className="lightbox-overlay" onClick={() => setLightboxIndex(null)}>
-                            <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
-                                <button className="lightbox-close" onClick={() => setLightboxIndex(null)}>✕</button>
-                                <img
-                                    src={`${import.meta.env.BASE_URL}${galleryItems[lightboxIndex].src}`}
-                                    alt={galleryItems[lightboxIndex].alt || ''}
-                                />
-                                {galleryItems[lightboxIndex].caption && (
-                                    <div className="lightbox-caption">
-                                        {galleryItems[lightboxIndex].caption}
-                                    </div>
-                                )}
-                                <div className="lightbox-nav">
-                                    <button
-                                        className="lightbox-nav-btn"
-                                        disabled={lightboxIndex === 0 || galleryItems.slice(0, lightboxIndex).every(item => item.type !== 'image')}
-                                        onClick={() => {
-                                            let prev = lightboxIndex - 1;
-                                            while (prev >= 0 && galleryItems[prev].type !== 'image') prev--;
-                                            if (prev >= 0) setLightboxIndex(prev);
-                                        }}
-                                    >
-                                        ←
-                                    </button>
-                                    <span className="lightbox-counter">
-                                        {galleryItems.filter((_, idx) => idx <= lightboxIndex && galleryItems[idx].type === 'image').length}
-                                        &nbsp;/&nbsp;
-                                        {galleryItems.filter(item => item.type === 'image').length}
-                                    </span>
-                                    <button
-                                        className="lightbox-nav-btn"
-                                        disabled={lightboxIndex === galleryItems.length - 1 || galleryItems.slice(lightboxIndex + 1).every(item => item.type !== 'image')}
-                                        onClick={() => {
-                                            let next = lightboxIndex + 1;
-                                            while (next < galleryItems.length && galleryItems[next].type !== 'image') next++;
-                                            if (next < galleryItems.length) setLightboxIndex(next);
-                                        }}
-                                    >
-                                        →
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
+                    {project.challenges && project.challenges.length > 0 && (
+                        <section>
+                            <h2>核心挑戰與洞察</h2>
+                            <ol className="blocks">
+                                {project.challenges.map((block) => (
+                                    <li key={block.title}>
+                                        <h3>{block.title}</h3>
+                                        <p>{tidyCopy(block.content)}</p>
+                                    </li>
+                                ))}
+                            </ol>
+                        </section>
                     )}
 
-                    <div className="project-detail-body">
-                        <div className="project-detail-main">
-                            {project.description && (
-                                <>
-                                    <h2>專案概述</h2>
-                                    <p>{project.description}</p>
-                                </>
-                            )}
+                    {project.results && project.results.length > 0 && (
+                        <section>
+                            <h2>主要成果</h2>
+                            <ul className="result-list">
+                                {project.results.map((result) => (
+                                    <li key={result}>{tidyCopy(result)}</li>
+                                ))}
+                            </ul>
+                        </section>
+                    )}
 
-                            {project.architecture && project.architecture.length > 0 && (
-                                <>
-                                    <h2>系統架構與實現</h2>
-                                    {project.architecture.map((block) => (
-                                        <div className="architecture-block" key={block.title}>
-                                            <h3>🔧 {block.title}</h3>
-                                            <p>{block.content}</p>
-                                        </div>
-                                    ))}
-                                </>
-                            )}
-
-                            {project.challenges && project.challenges.length > 0 && (
-                                <>
-                                    <h2>核心挑戰與洞察</h2>
-                                    {project.challenges.map((block) => (
-                                        <div className="architecture-block" key={block.title}>
-                                            <h3>💡 {block.title}</h3>
-                                            <p>{block.content}</p>
-                                        </div>
-                                    ))}
-                                </>
-                            )}
-
-                            {!project.description && !project.architecture && !project.challenges && (
-                                <>
-                                    <h2>專案概述</h2>
-                                    <p>{project.summary}</p>
-                                </>
-                            )}
-                        </div>
-
-                        <aside className="project-detail-sidebar">
-                            {project.results && project.results.length > 0 && (
-                                <div className="glass-card">
-                                    <h3>🎯 主要成果</h3>
-                                    {project.results.map((result, i) => (
-                                        <div className="result-item" key={i}>{result}</div>
-                                    ))}
-                                </div>
-                            )}
-
-                            {/* Sidebar links */}
-                            {project.links && project.links.length > 0 && (
-                                <div className="glass-card">
-                                    <h3>🔗 相關連結</h3>
-                                    <div className="sidebar-links">
-                                        {project.links.map((link, i) => (
-                                            <a
-                                                key={i}
-                                                href={link.url}
-                                                target="_blank"
-                                                rel="noopener noreferrer"
-                                                className="sidebar-link-item"
-                                            >
-                                                <span>{linkIcons[link.type]}</span>
-                                                <span>{link.label || linkLabels[link.type]}</span>
-                                                <span className="sidebar-link-arrow">↗</span>
-                                            </a>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-
-                            <div className="glass-card">
-                                <h3>🛠️ 技術棧</h3>
-                                <div className="skill-items">
-                                    {project.tags.map((tag) => (
-                                        <span className="skill-item" key={tag}>{tag}</span>
-                                    ))}
-                                </div>
-                            </div>
-                        </aside>
-                    </div>
+                    {project.links && project.links.length > 0 && (
+                        <section>
+                            <h2>相關連結</h2>
+                            <ul className="link-list">
+                                {project.links.map((link) => (
+                                    <li key={link.url}>
+                                        <a href={link.url} target="_blank" rel="noopener noreferrer">
+                                            {link.label || linkLabels[link.type]}
+                                            <span className="sr-only">（另開新視窗）</span>
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
+                    )}
                 </div>
+
+                {(previous || next) && (
+                    <nav className="pager" aria-label="其他作品">
+                        {previous && (
+                            <Link to={`/projects/${previous.id}`}>
+                                <span className="pager-kicker">上一件</span>
+                                <strong>{titleText(previous.title)}</strong>
+                            </Link>
+                        )}
+                        {next && (
+                            <Link to={`/projects/${next.id}`} className="next">
+                                <span className="pager-kicker">下一件</span>
+                                <strong>{titleText(next.title)}</strong>
+                            </Link>
+                        )}
+                    </nav>
+                )}
             </div>
 
-            <Contact />
-        </>
+            {open && currentImage && (
+                <div
+                    className="lightbox"
+                    role="dialog"
+                    aria-modal="true"
+                    aria-label={currentImage.caption || '圖片預覽'}
+                    onClick={() => setLightbox(null)}
+                >
+                    <div className="lightbox-bar" onClick={(event) => event.stopPropagation()}>
+                        <span>
+                            {(lightbox ?? 0) + 1} / {images.length}
+                        </span>
+                        <button ref={closeRef} type="button" onClick={() => setLightbox(null)}>
+                            關閉
+                        </button>
+                    </div>
+                    <div className="lightbox-stage">
+                        <img
+                            src={publicUrl(currentImage.src)}
+                            alt={currentImage.alt || currentImage.caption || project.title}
+                            onClick={(event) => event.stopPropagation()}
+                        />
+                    </div>
+                    <div className="lightbox-foot" onClick={(event) => event.stopPropagation()}>
+                        <button
+                            type="button"
+                            onClick={() => setLightbox((current) => (current === null ? current : current - 1))}
+                            disabled={lightbox === 0}
+                        >
+                            上一張
+                        </button>
+                        <p className="lightbox-caption">{currentImage.caption}</p>
+                        <button
+                            type="button"
+                            onClick={() => setLightbox((current) => (current === null ? current : current + 1))}
+                            disabled={lightbox === images.length - 1}
+                        >
+                            下一張
+                        </button>
+                    </div>
+                </div>
+            )}
+        </article>
     );
 }

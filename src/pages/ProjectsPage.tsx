@@ -1,76 +1,121 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { projects } from '../data/projects';
-import Contact from '../components/Contact';
+import { projects, type Project } from '../data/projects';
+import InlineList from '../components/InlineList';
+import { displayDate, publicUrl, titleText } from '../utils/format';
+
+const filters: { id: string; label: string; test: (project: Project) => boolean }[] = [
+    { id: 'all', label: '全部', test: () => true },
+    {
+        id: 'systems',
+        label: '物聯與控制',
+        test: (project) =>
+            project.tags.some((tag) =>
+                ['IoT', 'MQTT', 'ModbusTCP', 'ESP32', 'FullStack'].includes(tag),
+            ),
+    },
+    {
+        id: 'interactive',
+        label: '互動裝置',
+        test: (project) =>
+            project.tags.some((tag) => tag === 'Interactive' || tag === 'Installation'),
+    },
+    {
+        id: 'ai',
+        label: '人工智慧',
+        test: (project) =>
+            project.tags.some((tag) =>
+                ['LLM', 'RAG', 'Computer Vision', 'Emotion AI', 'Voice Synthesis'].includes(tag),
+            ),
+    },
+    {
+        id: 'immersive',
+        label: 'VR / AR / MR',
+        test: (project) => project.tags.some((tag) => tag === 'VR' || tag === 'AR' || tag === 'MR'),
+    },
+    {
+        id: 'education',
+        label: '教育',
+        test: (project) => project.tags.includes('Education'),
+    },
+];
 
 export default function ProjectsPage() {
-    const [activeTag, setActiveTag] = useState('all');
-
-    // Collect unique tags
-    const allTags = Array.from(new Set(projects.flatMap((p) => p.tags)));
-    const topTags = allTags.slice(0, 12);
-
-    const filtered =
-        activeTag === 'all'
-            ? projects
-            : projects.filter((p) => p.tags.includes(activeTag));
+    const [active, setActive] = useState('all');
+    const current = filters.find((filter) => filter.id === active) ?? filters[0];
+    const visible = projects.filter(current.test);
 
     return (
-        <>
-            <div className="projects-page-header">
-                <div className="container">
-                    <h1 className="gradient-text">所有專案</h1>
-                    <p>探索我參與過的技術專案與作品</p>
+        <div className="catalog">
+            <header className="page-intro">
+                <div className="wrap">
+                    <p className="kicker" lang="en">Work</p>
+                    <h1>全部作品</h1>
+                    <p className="deck" aria-live="polite">
+                        {active === 'all'
+                            ? `目前收錄的技術專案與作品，共 ${projects.length} 件。`
+                            : `這個分類有 ${visible.length} 件。`}
+                    </p>
                 </div>
-            </div>
-
-            <div className="container">
-                <div className="projects-filter-bar">
-                    <button
-                        className={`timeline-filter-btn ${activeTag === 'all' ? 'active' : ''}`}
-                        onClick={() => setActiveTag('all')}
-                    >
-                        全部 ({projects.length})
-                    </button>
-                    {topTags.map((tag) => (
+            </header>
+            <div className="wrap">
+                <div className="filters" role="group" aria-label="作品分類">
+                    {filters.map((filter) => (
                         <button
-                            key={tag}
-                            className={`timeline-filter-btn ${activeTag === tag ? 'active' : ''}`}
-                            onClick={() => setActiveTag(tag)}
+                            key={filter.id}
+                            type="button"
+                            aria-pressed={active === filter.id}
+                            onClick={() => setActive(filter.id)}
                         >
-                            {tag}
+                            {filter.label}
                         </button>
                     ))}
                 </div>
-
-                <div className="projects-gallery">
-                    {filtered.map((project) => (
-                        <Link
-                            to={`/projects/${project.id}`}
-                            key={project.id}
-                            className="glass-card gallery-card"
-                        >
-                            {project.featured && (
-                                <div className="featured-badge">⭐ Featured</div>
-                            )}
-                            <div className="gallery-card-period">{project.period}</div>
-                            <h3>{project.title}</h3>
-                            <div className="project-card-subtitle">{project.subtitle}</div>
-                            <p>{project.summary}</p>
-                            <div className="gallery-card-tags">
-                                {project.tags.slice(0, 4).map((tag) => (
-                                    <span className="tag" key={tag}>{tag}</span>
-                                ))}
-                                {project.tags.length > 4 && (
-                                    <span className="tag">+{project.tags.length - 4}</span>
-                                )}
-                            </div>
-                        </Link>
-                    ))}
-                </div>
+                {visible.length === 0 ? (
+                    <p className="empty">這個分類目前沒有作品。</p>
+                ) : (
+                    visible.map((project) => {
+                        const cover = project.gallery?.[0];
+                        const number = String(projects.indexOf(project) + 1).padStart(2, '0');
+                        const hasVideo = project.links?.some((link) => link.type === 'youtube');
+                        return (
+                            <article className="entry" key={project.id}>
+                                <Link to={`/projects/${project.id}`} className="entry-link">
+                                    <p className="entry-meta">
+                                        <span>{number}</span>
+                                        <span>{displayDate(project.period)}</span>
+                                        <span>{project.role}</span>
+                                        {project.featured && <span>精選</span>}
+                                        {hasVideo && <span>影片</span>}
+                                    </p>
+                                    <h2>{titleText(project.title)}</h2>
+                                    <p className="subtitle" lang="en">{titleText(project.subtitle)}</p>
+                                    {cover && (
+                                        <figure className="media">
+                                            <div className="media-frame">
+                                                <img
+                                                    src={publicUrl(cover.src)}
+                                                    alt={cover.alt || cover.caption || project.title}
+                                                    loading="lazy"
+                                                    decoding="async"
+                                                />
+                                            </div>
+                                            {cover.caption && <figcaption>{cover.caption}</figcaption>}
+                                        </figure>
+                                    )}
+                                    <p className="entry-summary">{project.summary}</p>
+                                    <div className="tagline">
+                                        <InlineList items={project.tags} />
+                                    </div>
+                                    <span className="link-arrow">
+                                        閱讀 <span className="arrow" aria-hidden="true">→</span>
+                                    </span>
+                                </Link>
+                            </article>
+                        );
+                    })
+                )}
             </div>
-
-            <Contact />
-        </>
+        </div>
     );
 }

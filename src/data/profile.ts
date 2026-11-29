@@ -12,11 +12,11 @@ export const profile = {
     skills: [
         {
             category: '互動開發',
-            items: ['Modbus TCP', 'MQTT', 'ESP32', 'PLC 整合', 'IoT 系統設計', 'Unity'],
+            items: ['Modbus TCP', 'MQTT', 'ESP32', 'PLC 整合', 'IoT 系統設計', 'Unity C#'],
         },
         {
             category: '後端與雲端',
-            items: ['FastAPI', 'Python (Advanced)', 'PostgreSQL', 'Docker', 'GCP'],
+            items: ['FastAPI', 'Python (Advanced)', 'PostgreSQL', 'SQL', 'Docker', 'GCP'],
         },
         {
             category: 'AI 與視覺',
@@ -24,7 +24,7 @@ export const profile = {
         },
         {
             category: '前端設計',
-            items: ['React', '數據視覺化儀表板', 'UI/UX 實踐'],
+            items: ['React', 'JavaScript', '數據視覺化儀表板', 'UI/UX 實踐'],
         },
     ],
     expertise: [

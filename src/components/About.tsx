@@ -1,46 +1,69 @@
 import { profile } from '../data/profile';
+import { timeline } from '../data/timeline';
+import { displayDate } from '../utils/format';
+import Prose from './Prose';
 
 export default function About() {
+    const education = timeline
+        .filter((item) => item.category === 'education')
+        .sort((a, b) => b.sortDate - a.sortDate);
+    const jobs = timeline
+        .filter((item) => item.category === 'work')
+        .sort((a, b) => b.sortDate - a.sortDate);
+
     return (
         <section className="section" id="about">
-            <div className="container">
-                <h2 className="section-title">關於我</h2>
-                <p className="section-subtitle">About Me</p>
+            <div className="wrap">
+                <p className="kicker" lang="en">About</p>
+                <h2>關於</h2>
+                <div className="about-lead">
+                    <Prose text={profile.goal} />
+                </div>
 
-                <div className="about-grid">
-                    <div className="about-text">
-                        <p>{profile.summary}</p>
-                        <p>{profile.goal}</p>
+                <div className="facts">
+                    <div>
+                        <h3>教育</h3>
+                        {education.map((item) => (
+                            <div className="fact" key={item.title}>
+                                <p className="fact-date">{displayDate(item.date)}</p>
+                                <p className="fact-title">{item.title}</p>
+                                {item.description && <p className="fact-desc">{item.description}</p>}
+                            </div>
+                        ))}
                     </div>
-
-                    <div className="about-highlights">
-                        <div className="glass-card about-highlight-item">
-                            <span className="about-highlight-icon">🎓</span>
-                            <div>
-                                <div className="about-highlight-title">學術成就</div>
-                                <div className="about-highlight-desc">
-                                    數位內容科技學系｜全系第一名畢業
-                                </div>
+                    <div>
+                        <h3>工作</h3>
+                        {jobs.map((item) => (
+                            <div className="fact" key={item.title}>
+                                <p className="fact-date">{displayDate(item.date)}</p>
+                                <p className="fact-title">{item.title}</p>
+                                {item.description && <p className="fact-desc">{item.description}</p>}
                             </div>
-                        </div>
-                        <div className="glass-card about-highlight-item">
-                            <span className="about-highlight-icon">🏗️</span>
-                            <div>
-                                <div className="about-highlight-title">核心專長</div>
-                                <div className="about-highlight-desc">
-                                    {profile.expertise.slice(0, 3).join('・')}
-                                </div>
-                            </div>
-                        </div>
-                        <div className="glass-card about-highlight-item">
-                            <span className="about-highlight-icon">🏆</span>
-                            <div>
-                                <div className="about-highlight-title">在校服務</div>
-                                <div className="about-highlight-desc">
-                                    {profile.services.join('・')}
-                                </div>
-                            </div>
-                        </div>
+                        ))}
+                    </div>
+                    <div>
+                        <h3>專長</h3>
+                        <ul className="stack-list">
+                            {profile.expertise.map((item) => (
+                                <li key={item}>{item}</li>
+                            ))}
+                        </ul>
+                    </div>
+                    <div>
+                        <h3>在校成就</h3>
+                        <ul className="stack-list">
+                            {profile.achievements.map((item) => (
+                                <li key={item}>{item}</li>
+                            ))}
+                        </ul>
+                    </div>
+                    <div className="span-row">
+                        <h3>服務</h3>
+                        <ul className="stack-list">
+                            {profile.services.map((item) => (
+                                <li key={item}>{item}</li>
+                            ))}
+                        </ul>
                     </div>
                 </div>
             </div>

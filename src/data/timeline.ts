@@ -107,14 +107,14 @@ const rawTimeline: TimelineEntry[] = [
         sortDate: 202412,
         title: '中臺灣燈會影像辨識互動裝置',
         category: 'project',
-        // link: 'lantern-festival-2024',
+        link: 'lantern-festival-2024',
     },
     {
         date: '2025.03 - 2026.01',
         sortDate: 202503,
         title: '主導智慧營運平台開發',
         category: 'project',
-        // link: 'smart-ops-platform',
+        link: 'smart-ops-platform',
     },
     {
         date: '2025.11 - now',
@@ -128,7 +128,7 @@ const rawTimeline: TimelineEntry[] = [
         sortDate: 202511,
         title: '2026 元宵燈會民政局燈區互動裝置',
         category: 'project',
-        // link: 'lantern-2026-interactive',
+        link: 'lantern-2026-interactive',
     },
     {
         date: '2025.12',
