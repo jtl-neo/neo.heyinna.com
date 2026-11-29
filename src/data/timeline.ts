@@ -2,12 +2,19 @@ export interface TimelineEntry {
     date: string;
     sortDate: number; // YYYYMM for sorting
     title: string;
-    category: 'work' | 'education' | 'project' | 'award' | 'talk';
+    category: 'work' | 'education' | 'project' | 'award' | 'talk' | 'freelance';
     description?: string;
     link?: string; // project id to link to
 }
 
 const rawTimeline: TimelineEntry[] = [
+    {
+        date: '在學',
+        sortDate: 202612,
+        title: '逢甲大學 — 資訊工程學系碩士班',
+        category: 'education',
+        description: 'SAIL 實驗室。',
+    },
     // Education
     {
         date: '2020.09 - 2024.06',
@@ -107,28 +114,24 @@ const rawTimeline: TimelineEntry[] = [
         sortDate: 202412,
         title: '中臺灣燈會影像辨識互動裝置',
         category: 'project',
-        // link: 'lantern-festival-2024',
     },
     {
         date: '2025.03 - 2026.01',
         sortDate: 202503,
         title: '主導智慧營運平台開發',
         category: 'project',
-        // link: 'smart-ops-platform',
     },
     {
         date: '2025.11 - now',
         sortDate: 202511,
-        title: '整合 LoRaWAN 與 NB-IoT 之智慧風速監控與人群密度感測系統',
+        title: '智慧風速監控與人群密度感測系統',
         category: 'project',
-        link: 'crowd-density',
     },
     {
         date: '2025.11 - 2026.01',
         sortDate: 202511,
         title: '2026 元宵燈會民政局燈區互動裝置',
         category: 'project',
-        // link: 'lantern-2026-interactive',
     },
     {
         date: '2025.12',
@@ -142,7 +145,22 @@ const rawTimeline: TimelineEntry[] = [
         sortDate: 202601,
         title: '展演自動化中央控制系統 "autoControl"',
         category: 'project',
-        link: 'central-control-system',
+    },
+    {
+        date: '2026.10.31',
+        sortDate: 202610,
+        title: '2026 台北數位藝術節 人流監控裝置',
+        category: 'freelance',
+        description: '個人接案。於台北數位藝術節安裝人流監控裝置，協助活動廠商掌握出入口人流。',
+        link: 'taipei-digital-art-2026',
+    },
+    {
+        date: '2026.11.22',
+        sortDate: 202611,
+        title: '婚禮會場拍照互動裝置',
+        category: 'freelance',
+        description: '個人專案。為婚禮會場開發拍照互動裝置，拍完可當場列印帶走。',
+        link: 'wedding-photo-booth',
     },
 ];
 

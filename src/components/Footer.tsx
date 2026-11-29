@@ -1,0 +1,17 @@
+import { profile } from '../data/profile';
+
+export default function Footer() {
+    return (
+        <footer className="site-footer">
+            <div className="wrap footer-row">
+                <p>
+                    © {new Date().getFullYear()} {profile.name.zh}{' '}
+                    <span lang="en">{profile.name.en}</span>
+                </p>
+                <p>
+                    <a href={`mailto:${profile.email}`}>{profile.email}</a>
+                </p>
+            </div>
+        </footer>
+    );
+}

@@ -1,76 +1,79 @@
-import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { projects } from '../data/projects';
-import Contact from '../components/Contact';
+import { companyProjects, personalProjects, schoolProjects, type Project } from '../data/projects';
+import InlineList from '../components/InlineList';
+import CompanyList from '../components/CompanyList';
+import { displayDate, publicUrl, titleText } from '../utils/format';
 
-export default function ProjectsPage() {
-    const [activeTag, setActiveTag] = useState('all');
-
-    // Collect unique tags
-    const allTags = Array.from(new Set(projects.flatMap((p) => p.tags)));
-    const topTags = allTags.slice(0, 12);
-
-    const filtered =
-        activeTag === 'all'
-            ? projects
-            : projects.filter((p) => p.tags.includes(activeTag));
+function ProjectEntry({ project }: { project: Project }) {
+    const cover = project.gallery?.[0];
+    const hasVideo = project.links?.some((link) => link.type === 'youtube');
 
     return (
-        <>
-            <div className="projects-page-header">
-                <div className="container">
-                    <h1 className="gradient-text">所有專案</h1>
-                    <p>探索我參與過的技術專案與作品</p>
+        <article className="entry">
+            <Link to={`/projects/${project.id}`} className="entry-link">
+                <p className="entry-meta">
+                    <span>{displayDate(project.period)}</span>
+                    <span>{project.role}</span>
+                    {hasVideo && <span>影片</span>}
+                </p>
+                <h2>{titleText(project.title)}</h2>
+                {project.subtitle && (
+                    <p className="subtitle" lang="en">{titleText(project.subtitle)}</p>
+                )}
+                {cover && (
+                    <figure className="media">
+                        <div className="media-frame">
+                            <img
+                                src={publicUrl(cover.src)}
+                                alt={cover.alt || cover.caption || project.title}
+                                loading="lazy"
+                                decoding="async"
+                            />
+                        </div>
+                        {cover.caption && <figcaption>{cover.caption}</figcaption>}
+                    </figure>
+                )}
+                <p className="entry-summary">{project.summary}</p>
+                {project.tags.length > 0 && (
+                    <div className="tagline">
+                        <InlineList items={project.tags} />
+                    </div>
+                )}
+                <span className="link-arrow">
+                    閱讀 <span className="arrow" aria-hidden="true">→</span>
+                </span>
+            </Link>
+        </article>
+    );
+}
+
+export default function ProjectsPage() {
+    return (
+        <div className="catalog">
+            <header className="page-intro">
+                <div className="wrap">
+                    <p className="kicker" lang="en">Work</p>
+                    <h1>全部作品</h1>
+                    <p className="deck">
+                        個人接案與在學作品可以打開閱讀。任職期間的專案只列出名稱、角色、時間與職責。
+                    </p>
                 </div>
+            </header>
+
+            <div className="wrap">
+                <p className="group-title">個人接案</p>
+                {personalProjects.map((project) => (
+                    <ProjectEntry key={project.id} project={project} />
+                ))}
+
+                <p className="index-title">在學作品</p>
+                {schoolProjects.map((project) => (
+                    <ProjectEntry key={project.id} project={project} />
+                ))}
+
+                <p className="index-title">任職作品</p>
+                <CompanyList items={companyProjects} />
             </div>
-
-            <div className="container">
-                <div className="projects-filter-bar">
-                    <button
-                        className={`timeline-filter-btn ${activeTag === 'all' ? 'active' : ''}`}
-                        onClick={() => setActiveTag('all')}
-                    >
-                        全部 ({projects.length})
-                    </button>
-                    {topTags.map((tag) => (
-                        <button
-                            key={tag}
-                            className={`timeline-filter-btn ${activeTag === tag ? 'active' : ''}`}
-                            onClick={() => setActiveTag(tag)}
-                        >
-                            {tag}
-                        </button>
-                    ))}
-                </div>
-
-                <div className="projects-gallery">
-                    {filtered.map((project) => (
-                        <Link
-                            to={`/projects/${project.id}`}
-                            key={project.id}
-                            className="glass-card gallery-card"
-                        >
-                            {project.featured && (
-                                <div className="featured-badge">⭐ Featured</div>
-                            )}
-                            <div className="gallery-card-period">{project.period}</div>
-                            <h3>{project.title}</h3>
-                            <div className="project-card-subtitle">{project.subtitle}</div>
-                            <p>{project.summary}</p>
-                            <div className="gallery-card-tags">
-                                {project.tags.slice(0, 4).map((tag) => (
-                                    <span className="tag" key={tag}>{tag}</span>
-                                ))}
-                                {project.tags.length > 4 && (
-                                    <span className="tag">+{project.tags.length - 4}</span>
-                                )}
-                            </div>
-                        </Link>
-                    ))}
-                </div>
-            </div>
-
-            <Contact />
-        </>
+        </div>
     );
 }

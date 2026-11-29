@@ -1,59 +1,62 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { announcements, type Announcement } from '../data/announcements';
 
-const typeConfig: Record<Announcement['type'], { icon: string; label: string }> = {
-    info: { icon: 'ℹ️', label: '公告' },
-    warning: { icon: '⚠️', label: '警告' },
-    important: { icon: '📢', label: '重要聲明' },
+const typeLabel: Record<Announcement['type'], string> = {
+    info: '公告',
+    warning: '注意',
+    important: '重要',
 };
 
 export default function Announcements() {
-    const visibleAnnouncements = announcements.filter((a) => a.visible);
+    const visible = announcements.filter((item) => item.visible);
     const [dismissed, setDismissed] = useState(false);
+    const closeRef = useRef<HTMLButtonElement>(null);
+    const open = visible.length > 0 && !dismissed;
 
-    if (visibleAnnouncements.length === 0 || dismissed) return null;
+    useEffect(() => {
+        if (!open) return;
+        closeRef.current?.focus();
+        const previous = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setDismissed(true);
+        };
+        window.addEventListener('keydown', onKey);
+        return () => {
+            document.body.style.overflow = previous;
+            window.removeEventListener('keydown', onKey);
+        };
+    }, [open]);
+
+    if (!open) return null;
 
     return (
-        <div className="announcement-overlay" id="announcements">
-            <div className="announcement-overlay-backdrop" />
-            <div className="announcement-overlay-scroll">
-                <div className="announcement-overlay-content">
-                    {visibleAnnouncements.map((announcement) => {
-                        const config = typeConfig[announcement.type];
-                        return (
-                            <div
-                                key={announcement.id}
-                                className={`announcement-card announcement-${announcement.type}`}
-                            >
-                                <div className="announcement-header">
-                                    <span className="announcement-icon">{config.icon}</span>
-                                    <h2 className="announcement-title">{announcement.title}</h2>
-                                    {announcement.date && (
-                                        <span className="announcement-date">
-                                            {announcement.date}
-                                        </span>
-                                    )}
-                                </div>
-                                <div className="announcement-body">
-                                    {announcement.paragraphs.map((p, i) => (
-                                        <p key={i}>{p}</p>
-                                    ))}
-                                </div>
-                                {announcement.footerNote && (
-                                    <div className="announcement-footer">
-                                        {announcement.footerNote}
-                                    </div>
-                                )}
-                            </div>
-                        );
-                    })}
-                    <button
-                        className="announcement-dismiss-btn"
-                        onClick={() => setDismissed(true)}
+        <div className="announce-overlay">
+            <div className="announce-panel" role="dialog" aria-modal="true" aria-labelledby="announce-title">
+                {visible.map((announcement, index) => (
+                    <article
+                        key={announcement.id}
+                        className={`announce-card announce-${announcement.type}`}
                     >
-                        我知道了
-                    </button>
-                </div>
+                        <header>
+                            <p className={`announce-label ${announcement.type}`}>{typeLabel[announcement.type]}</p>
+                            {announcement.date && <p className="announce-date">{announcement.date}</p>}
+                        </header>
+                        <h2 id={index === 0 ? 'announce-title' : undefined}>{announcement.title}</h2>
+                        {announcement.paragraphs.map((paragraph, paragraphIndex) => (
+                            <p key={paragraphIndex}>{paragraph}</p>
+                        ))}
+                        {announcement.footerNote && <p className="announce-note">{announcement.footerNote}</p>}
+                    </article>
+                ))}
+                <button
+                    ref={closeRef}
+                    type="button"
+                    className="announce-dismiss"
+                    onClick={() => setDismissed(true)}
+                >
+                    我知道了
+                </button>
             </div>
         </div>
     );

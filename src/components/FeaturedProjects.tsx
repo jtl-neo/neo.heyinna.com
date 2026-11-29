@@ -1,49 +1,68 @@
 import { Link } from 'react-router-dom';
-import { projects } from '../data/projects';
+import { companyProjects, personalProjects, schoolProjects } from '../data/projects';
+import { displayDate, titleText } from '../utils/format';
+import CompanyList from './CompanyList';
 
 export default function FeaturedProjects() {
-    const featured = projects.filter((p) => p.featured);
-
     return (
-        <section className="section" id="projects">
-            <div className="container">
-                <h2 className="section-title">精選專案</h2>
-                <p className="section-subtitle">Featured Projects</p>
+        <section className="section" id="work">
+            <div className="wrap">
+                <div className="section-head">
+                    <div>
+                        <p className="kicker" lang="en">Work</p>
+                        <h2>作品</h2>
+                    </div>
+                    <Link to="/projects" className="link-arrow more-link">
+                        全部作品 <span className="arrow" aria-hidden="true">→</span>
+                    </Link>
+                </div>
 
-                <div className="featured-grid">
-                    {featured.map((project, index) => (
-                        <Link
-                            to={`/projects/${project.id}`}
-                            key={project.id}
-                            className="glass-card project-card"
-                        >
-                            <div className="project-card-header">
-                                <span className="project-card-number">
-                                    {String(index + 1).padStart(2, '0')}
-                                </span>
-                                <span className="project-card-arrow">↗</span>
-                            </div>
-                            <div className="project-card-role">{project.role}</div>
-                            <h3>{project.title}</h3>
-                            <div className="project-card-subtitle">{project.subtitle}</div>
-                            <p>{project.summary}</p>
-                            <div className="project-card-tags">
-                                {project.tags.slice(0, 5).map((tag) => (
-                                    <span className="tag" key={tag}>{tag}</span>
-                                ))}
-                                {project.tags.length > 5 && (
-                                    <span className="tag">+{project.tags.length - 5}</span>
+                <p className="group-title">個人接案</p>
+                <div>
+                    {personalProjects.map((project) => (
+                        <article className="feature" key={project.id}>
+                            <Link to={`/projects/${project.id}`} className="feature-link">
+                                <p className="feature-meta">
+                                    <span>{displayDate(project.period)}</span>
+                                    <span>{project.role}</span>
+                                </p>
+                                <h3>{titleText(project.title)}</h3>
+                                {project.subtitle && (
+                                    <p className="subtitle" lang="en">{titleText(project.subtitle)}</p>
                                 )}
-                            </div>
-                        </Link>
+                                <p className="feature-summary">{project.summary}</p>
+                                <span className="link-arrow">
+                                    閱讀這件作品 <span className="arrow" aria-hidden="true">→</span>
+                                </span>
+                            </Link>
+                        </article>
                     ))}
                 </div>
 
-                <div style={{ textAlign: 'center', marginTop: '2.5rem' }}>
-                    <Link to="/projects" className="btn btn-outline">
-                        查看所有專案 →
-                    </Link>
+                <p className="index-title">在學作品</p>
+                <div>
+                    {schoolProjects.map((project) => (
+                        <article className="feature" key={project.id}>
+                            <Link to={`/projects/${project.id}`} className="feature-link">
+                                <p className="feature-meta">
+                                    <span>{displayDate(project.period)}</span>
+                                    <span>{project.role}</span>
+                                </p>
+                                <h3>{titleText(project.title)}</h3>
+                                {project.subtitle && (
+                                    <p className="subtitle" lang="en">{titleText(project.subtitle)}</p>
+                                )}
+                                <p className="feature-summary">{project.summary}</p>
+                                <span className="link-arrow">
+                                    閱讀這件作品 <span className="arrow" aria-hidden="true">→</span>
+                                </span>
+                            </Link>
+                        </article>
+                    ))}
                 </div>
+
+                <p className="index-title">任職作品</p>
+                <CompanyList items={companyProjects} />
             </div>
         </section>
     );

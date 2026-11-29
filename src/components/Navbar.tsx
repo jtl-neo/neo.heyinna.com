@@ -1,85 +1,95 @@
-import { useState, useEffect } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { scrollToId } from '../utils/format';
+
+const sections = [
+    { id: 'work', label: '作品' },
+    { id: 'about', label: '關於' },
+    { id: 'experience', label: '經歷' },
+    { id: 'skills', label: '技能' },
+    { id: 'contact', label: '聯絡' },
+];
 
 export default function Navbar() {
-    const [scrolled, setScrolled] = useState(false);
-    const [menuOpen, setMenuOpen] = useState(false);
     const location = useLocation();
-    const isHome = location.pathname === '/';
+    const headerRef = useRef<HTMLElement>(null);
+    const [openPath, setOpenPath] = useState<string | null>(null);
+    const menuOpen = openPath === location.pathname;
+    const onHome = location.pathname === '/';
 
     useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 50);
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
+        const header = headerRef.current;
+        if (!header) return;
+        const onScroll = () => {
+            header.classList.toggle('is-stuck', window.scrollY > 8);
+        };
+        onScroll();
+        window.addEventListener('scroll', onScroll, { passive: true });
+        return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
     useEffect(() => {
-        setMenuOpen(false);
-    }, [location]);
+        if (!menuOpen) return;
+        const onKey = (event: KeyboardEvent) => {
+            if (event.key === 'Escape') setOpenPath(null);
+        };
+        window.addEventListener('keydown', onKey);
+        return () => window.removeEventListener('keydown', onKey);
+    }, [menuOpen]);
 
-    const scrollToSection = (id: string) => {
-        if (!isHome) return;
-        const el = document.getElementById(id);
-        el?.scrollIntoView({ behavior: 'smooth' });
-        setMenuOpen(false);
-    };
+    const close = () => setOpenPath(null);
 
     return (
-        <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-            <div className="container">
-                <Link to="/" className="navbar-logo">
-                    <span className="logo-accent">Neo</span> Lin
-                </Link>
-
-                <ul className={`navbar-links ${menuOpen ? 'open' : ''}`}>
-                    <li>
-                        {isHome ? (
-                            <a href="#about" onClick={(e) => { e.preventDefault(); scrollToSection('about'); }}>關於</a>
-                        ) : (
-                            <Link to="/#about">關於</Link>
+        <header className="site-header" ref={headerRef}>
+            <div className="wrap">
+                <div className="header-bar">
+                    <Link to="/" className="brand" onClick={close}>
+                        林敬棠 <small lang="en">Neo</small>
+                    </Link>
+                    <button
+                        type="button"
+                        className="nav-toggle"
+                        aria-expanded={menuOpen}
+                        aria-controls="site-nav"
+                        onClick={() => setOpenPath(menuOpen ? null : location.pathname)}
+                    >
+                        {menuOpen ? '關閉' : '選單'}
+                    </button>
+                    <nav id="site-nav" className={`nav-panel${menuOpen ? ' is-open' : ''}`} aria-label="主要">
+                        {sections.map((section) =>
+                            onHome ? (
+                                <a
+                                    key={section.id}
+                                    href={`#${section.id}`}
+                                    onClick={(event) => {
+                                        event.preventDefault();
+                                        close();
+                                        scrollToId(section.id);
+                                    }}
+                                >
+                                    {section.label}
+                                </a>
+                            ) : (
+                                <Link
+                                    key={section.id}
+                                    to="/"
+                                    state={{ scrollTo: section.id }}
+                                    onClick={close}
+                                >
+                                    {section.label}
+                                </Link>
+                            ),
                         )}
-                    </li>
-                    <li>
-                        {isHome ? (
-                            <a href="#projects" onClick={(e) => { e.preventDefault(); scrollToSection('projects'); }}>精選專案</a>
-                        ) : (
-                            <Link to="/#projects">精選專案</Link>
-                        )}
-                    </li>
-                    <li>
-                        <Link to="/projects" className={location.pathname.startsWith('/projects') ? 'active' : ''}>
-                            所有專案
+                        <Link
+                            to="/projects"
+                            aria-current={location.pathname.startsWith('/projects') ? 'page' : undefined}
+                            onClick={close}
+                        >
+                            全部作品
                         </Link>
-                    </li>
-                    <li>
-                        {isHome ? (
-                            <a href="#timeline" onClick={(e) => { e.preventDefault(); scrollToSection('timeline'); }}>時間軸</a>
-                        ) : (
-                            <Link to="/#timeline">時間軸</Link>
-                        )}
-                    </li>
-                    <li>
-                        {isHome ? (
-                            <a href="#skills" onClick={(e) => { e.preventDefault(); scrollToSection('skills'); }}>技能</a>
-                        ) : (
-                            <Link to="/#skills">技能</Link>
-                        )}
-                    </li>
-                    <li>
-                        {isHome ? (
-                            <a href="#contact" onClick={(e) => { e.preventDefault(); scrollToSection('contact'); }}>聯繫</a>
-                        ) : (
-                            <Link to="/#contact">聯繫</Link>
-                        )}
-                    </li>
-                </ul>
-
-                <button className="navbar-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
+                    </nav>
+                </div>
             </div>
-        </nav>
+        </header>
     );
 }
