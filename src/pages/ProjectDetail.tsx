@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { projects, type ProjectLink } from '../data/projects';
+import { schoolProjects, type ProjectLink } from '../data/projects';
 import InlineList from '../components/InlineList';
 import Prose from '../components/Prose';
 import { displayDate, publicUrl, tidyCopy, titleText, youtubeId } from '../utils/format';
@@ -16,7 +16,7 @@ const linkLabels: Record<ProjectLink['type'], string> = {
 
 export default function ProjectDetail() {
     const { id } = useParams<{ id: string }>();
-    const project = projects.find((item) => item.id === id);
+    const project = schoolProjects.find((item) => item.id === id);
     const [lightbox, setLightbox] = useState<number | null>(null);
     const closeRef = useRef<HTMLButtonElement>(null);
     const openerRef = useRef<HTMLElement | null>(null);
@@ -66,9 +66,9 @@ export default function ProjectDetail() {
 
     if (!project) return <Navigate to="/projects" replace />;
 
-    const index = projects.findIndex((item) => item.id === project.id);
-    const previous = index > 0 ? projects[index - 1] : undefined;
-    const next = index < projects.length - 1 ? projects[index + 1] : undefined;
+    const index = schoolProjects.findIndex((item) => item.id === project.id);
+    const previous = index > 0 ? schoolProjects[index - 1] : undefined;
+    const next = index < schoolProjects.length - 1 ? schoolProjects[index + 1] : undefined;
     const videos = (project.links ?? []).filter((link) => link.type === 'youtube' && youtubeId(link.url));
     const currentImage = lightbox !== null ? images[lightbox] : undefined;
 
