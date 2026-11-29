@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { timeline } from '../data/timeline';
-import { schoolProjects } from '../data/projects';
+import { detailProjects } from '../data/projects';
 import { displayDate, titleText } from '../utils/format';
 
 const categories = [
@@ -11,6 +11,7 @@ const categories = [
     { key: 'project', label: '專案' },
     { key: 'award', label: '獲獎' },
     { key: 'talk', label: '演講' },
+    { key: 'freelance', label: '接案' },
 ];
 
 export default function Timeline() {
@@ -42,13 +43,13 @@ export default function Timeline() {
                     <ol className="tl">
                         {items.map((item, index) => {
                             const label = categories.find((category) => category.key === item.category)?.label;
-                            const schoolLink = schoolProjects.some((project) => project.id === item.link);
+                            const detailLink = detailProjects.some((project) => project.id === item.link);
                             return (
                                 <li className="tl-item" key={`${item.sortDate}-${item.title}-${index}`}>
                                     <p className="tl-date">{displayDate(item.date)}</p>
                                     <p className="tl-cat">{label}</p>
                                     <h3 className="tl-title">
-                                        {item.link && schoolLink ? (
+                                        {item.link && detailLink ? (
                                             <Link to={`/projects/${item.link}`}>{titleText(item.title)}</Link>
                                         ) : (
                                             titleText(item.title)

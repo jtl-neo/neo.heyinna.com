@@ -2,12 +2,19 @@ export interface TimelineEntry {
     date: string;
     sortDate: number; // YYYYMM for sorting
     title: string;
-    category: 'work' | 'education' | 'project' | 'award' | 'talk';
+    category: 'work' | 'education' | 'project' | 'award' | 'talk' | 'freelance';
     description?: string;
     link?: string; // project id to link to
 }
 
 const rawTimeline: TimelineEntry[] = [
+    {
+        date: '在學',
+        sortDate: 202612,
+        title: '逢甲大學 — 資訊工程學系碩士班',
+        category: 'education',
+        description: 'SAIL 實驗室。',
+    },
     // Education
     {
         date: '2020.09 - 2024.06',
@@ -43,6 +50,7 @@ const rawTimeline: TimelineEntry[] = [
         sortDate: 202209,
         title: '萬大發電廠環境教育場域',
         category: 'project',
+        link: 'wanda-powerplant',
     },
     {
         date: '2023.06 - 2024.06',
@@ -137,6 +145,22 @@ const rawTimeline: TimelineEntry[] = [
         sortDate: 202601,
         title: '展演自動化中央控制系統 "autoControl"',
         category: 'project',
+    },
+    {
+        date: '2026.10.31',
+        sortDate: 202610,
+        title: '2026 台北數位藝術節 人流監控裝置',
+        category: 'freelance',
+        description: '個人接案。於台北數位藝術節安裝人流監控裝置，協助活動廠商掌握出入口人流。',
+        link: 'taipei-digital-art-2026',
+    },
+    {
+        date: '2026.11.22',
+        sortDate: 202611,
+        title: '婚禮會場拍照互動裝置',
+        category: 'freelance',
+        description: '個人專案。為婚禮會場開發拍照互動裝置。',
+        link: 'wedding-photo-booth',
     },
 ];
 

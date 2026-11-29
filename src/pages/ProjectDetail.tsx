@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { schoolProjects, type ProjectLink } from '../data/projects';
+import { detailProjects, type ProjectLink } from '../data/projects';
 import InlineList from '../components/InlineList';
 import Prose from '../components/Prose';
 import { displayDate, publicUrl, tidyCopy, titleText, youtubeId } from '../utils/format';
@@ -16,7 +16,7 @@ const linkLabels: Record<ProjectLink['type'], string> = {
 
 export default function ProjectDetail() {
     const { id } = useParams<{ id: string }>();
-    const project = schoolProjects.find((item) => item.id === id);
+    const project = detailProjects.find((item) => item.id === id);
     const [lightbox, setLightbox] = useState<number | null>(null);
     const closeRef = useRef<HTMLButtonElement>(null);
     const openerRef = useRef<HTMLElement | null>(null);
@@ -66,9 +66,9 @@ export default function ProjectDetail() {
 
     if (!project) return <Navigate to="/projects" replace />;
 
-    const index = schoolProjects.findIndex((item) => item.id === project.id);
-    const previous = index > 0 ? schoolProjects[index - 1] : undefined;
-    const next = index < schoolProjects.length - 1 ? schoolProjects[index + 1] : undefined;
+    const index = detailProjects.findIndex((item) => item.id === project.id);
+    const previous = index > 0 ? detailProjects[index - 1] : undefined;
+    const next = index < detailProjects.length - 1 ? detailProjects[index + 1] : undefined;
     const videos = (project.links ?? []).filter((link) => link.type === 'youtube' && youtubeId(link.url));
     const currentImage = lightbox !== null ? images[lightbox] : undefined;
 
@@ -90,10 +90,14 @@ export default function ProjectDetail() {
                         </span>
                     </p>
                     <h1 className="detail-title">{titleText(project.title)}</h1>
-                    <p className="subtitle" lang="en">{titleText(project.subtitle)}</p>
-                    <div className="detail-tags">
-                        <InlineList items={project.tags} />
-                    </div>
+                    {project.subtitle && (
+                        <p className="subtitle" lang="en">{titleText(project.subtitle)}</p>
+                    )}
+                    {project.tags.length > 0 && (
+                        <div className="detail-tags">
+                            <InlineList items={project.tags} />
+                        </div>
+                    )}
                 </header>
 
                 {(images.length > 0 || videos.length > 0) && (

@@ -13,13 +13,13 @@ export interface GalleryImage {
 export interface Project {
     id: string;
     title: string;
-    subtitle: string;
+    subtitle?: string;
     role: string;
     period: string;
     tags: string[];
     summary: string;
-    /** Employer or client work stays summary-only. School and personal work can be detailed. */
-    ownership: 'company' | 'school';
+    /** Company work stays summary-only. School and personal work can be detailed. */
+    ownership: 'company' | 'school' | 'personal';
     featured: boolean;
     description?: string;
     architecture?: { title: string; content: string }[];
@@ -31,6 +31,26 @@ export interface Project {
 }
 
 const rawProjects: Project[] = [
+    {
+        id: 'taipei-digital-art-2026',
+        title: '2026 台北數位藝術節 人流監控裝置',
+        role: '個人接案（安裝與部署）',
+        period: '2026.10.31',
+        tags: [],
+        summary: '於台北數位藝術節安裝人流監控裝置，協助活動廠商掌握出入口人流。',
+        ownership: 'personal',
+        featured: false,
+    },
+    {
+        id: 'wedding-photo-booth',
+        title: '婚禮會場拍照互動裝置',
+        role: '個人專案',
+        period: '2026.11.22',
+        tags: [],
+        summary: '為婚禮會場開發拍照互動裝置。',
+        ownership: 'personal',
+        featured: false,
+    },
     {
         id: 'crowd-density',
         title: '智慧風速監控與人群密度感測系統',
@@ -146,7 +166,7 @@ const rawProjects: Project[] = [
         period: '2022.09 - 2023.11',
         tags: ['Education', 'Interactive', 'VR'],
         summary: '為萬大發電廠打造環境教育互動場域，結合數位技術提升學習體驗。',
-        ownership: 'company',
+        ownership: 'school',
         featured: false,
     },
     {
@@ -200,4 +220,6 @@ export const projects: Project[] = rawProjects.map((project) => {
 });
 
 export const schoolProjects = projects.filter((project) => project.ownership === 'school');
+export const personalProjects = projects.filter((project) => project.ownership === 'personal');
 export const companyProjects = projects.filter((project) => project.ownership === 'company');
+export const detailProjects = projects.filter((project) => project.ownership !== 'company');

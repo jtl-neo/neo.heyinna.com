@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { companyProjects, schoolProjects } from '../data/projects';
+import { companyProjects, personalProjects, schoolProjects } from '../data/projects';
 import { displayDate, titleText } from '../utils/format';
 import CompanyList from './CompanyList';
 
@@ -17,7 +17,29 @@ export default function FeaturedProjects() {
                     </Link>
                 </div>
 
-                <p className="group-title">在學與個人</p>
+                <p className="group-title">個人接案</p>
+                <div>
+                    {personalProjects.map((project) => (
+                        <article className="feature" key={project.id}>
+                            <Link to={`/projects/${project.id}`} className="feature-link">
+                                <p className="feature-meta">
+                                    <span>{displayDate(project.period)}</span>
+                                    <span>{project.role}</span>
+                                </p>
+                                <h3>{titleText(project.title)}</h3>
+                                {project.subtitle && (
+                                    <p className="subtitle" lang="en">{titleText(project.subtitle)}</p>
+                                )}
+                                <p className="feature-summary">{project.summary}</p>
+                                <span className="link-arrow">
+                                    閱讀這件作品 <span className="arrow" aria-hidden="true">→</span>
+                                </span>
+                            </Link>
+                        </article>
+                    ))}
+                </div>
+
+                <p className="index-title">在學作品</p>
                 <div>
                     {schoolProjects.map((project) => (
                         <article className="feature" key={project.id}>
@@ -27,7 +49,9 @@ export default function FeaturedProjects() {
                                     <span>{project.role}</span>
                                 </p>
                                 <h3>{titleText(project.title)}</h3>
-                                <p className="subtitle" lang="en">{titleText(project.subtitle)}</p>
+                                {project.subtitle && (
+                                    <p className="subtitle" lang="en">{titleText(project.subtitle)}</p>
+                                )}
                                 <p className="feature-summary">{project.summary}</p>
                                 <span className="link-arrow">
                                     閱讀這件作品 <span className="arrow" aria-hidden="true">→</span>

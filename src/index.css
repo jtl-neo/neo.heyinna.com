@@ -799,8 +799,13 @@ main:focus-visible {
   font-weight: 500;
 }
 
+.detail header {
+  margin-bottom: 2.25rem;
+}
+
 .detail-title {
   margin: 0.2rem 0 0.55rem;
+  line-height: 1.28;
 }
 
 .detail .subtitle {
