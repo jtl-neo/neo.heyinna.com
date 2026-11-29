@@ -182,6 +182,17 @@ export default function ProjectDetail() {
                         </section>
                     )}
 
+                    {project.highlights && project.highlights.length > 0 && (
+                        <section>
+                            <h2>重點</h2>
+                            <ul className="result-list">
+                                {project.highlights.map((item) => (
+                                    <li key={item}>{item}</li>
+                                ))}
+                            </ul>
+                        </section>
+                    )}
+
                     {project.results && project.results.length > 0 && (
                         <section>
                             <h2>主要成果</h2>

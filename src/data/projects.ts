@@ -25,6 +25,7 @@ export interface Project {
     architecture?: { title: string; content: string }[];
     challenges?: { title: string; content: string }[];
     results?: string[];
+    highlights?: string[];
     images?: string[];
     links?: ProjectLink[];
     gallery?: GalleryImage[];
@@ -40,6 +41,13 @@ const rawProjects: Project[] = [
         summary: '於台北數位藝術節安裝人流監控裝置，協助活動廠商掌握出入口人流。',
         ownership: 'personal',
         featured: false,
+        description:
+            '活動廠商需要掌握會場出入口的人流。這件個人接案負責安裝與部署，於 2026 台北數位藝術節現場計數進出人數，並把結果交到授權人員可登入的雲端儀表板。',
+        highlights: [
+            '邊緣 AI 人流計數',
+            '雲端儀表板：授權登入，離線後再同步',
+            '自製電源管理',
+        ],
     },
     {
         id: 'wedding-photo-booth',
