@@ -21,7 +21,7 @@ function DocumentTitle() {
             return;
         }
         document.title = '林敬棠 Neo Lin — 互動工程師';
-        description?.setAttribute('content', profile.summary);
+        description?.setAttribute('content', profile.metaDescription);
     }, [pathname]);
 
     return null;

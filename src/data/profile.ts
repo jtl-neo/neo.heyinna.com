@@ -7,8 +7,10 @@ export const profile = {
     email: 'neo@heyinna.com',
     website: 'https://neo.heyinna.com',
     summary:
-        '我畢業於數位內容科技學系，以全系排名第一的優異成績展現嚴謹的學術能力。專精於 Creative Technology 領域，擅長將 AI 視覺 (YOLO/MediaPipe)、物聯網 (MQTT/Modbus TCP) 與雲端架構整合至大型互動場景。曾主導多屆元宵燈會之萬人級互動系統部署。',
-    goal: '現就讀逢甲大學資訊工程學系碩士班，SAIL 實驗室。期望結合資工系紮實的底層理論（演算法、系統優化），將實務經驗轉化為科學研究，目標成為具備技術素養的人機互動專家。',
+        '我是 Neo，一位以人為本的 Creative Technologist。我相信好的科技應該從「人」開始：先弄懂現場的人需要什麼，再把需求轉成一套真正跑得起來的系統。從感測硬體、AI 視覺、後端到前端介面，我都能一手包辦，所以能把一個想法從草圖一路做到現場落地，從元宵燈會的萬人級互動，到 VR 教材與活動人流監控都是這樣完成的。',
+    goal: '目前就讀逢甲大學資訊工程學系碩士班，SAIL 實驗室，把在現場累積的經驗帶進研究，繼續往人機互動深耕。',
+    metaDescription:
+        '我是 Neo，一位以人為本的 Creative Technologist。先弄懂現場的人需要什麼，再把想法從草圖做到現場落地。目前就讀逢甲大學資訊工程學系碩士班，SAIL 實驗室。',
     skills: [
         {
             category: '互動開發',
