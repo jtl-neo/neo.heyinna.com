@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
+import { profile } from '../data/profile';
 import { scrollToId } from '../utils/format';
 
 const sections = [
@@ -37,14 +38,43 @@ export default function Navbar() {
         return () => window.removeEventListener('keydown', onKey);
     }, [menuOpen]);
 
+    useEffect(() => {
+        const main = document.querySelector('main');
+        const footer = document.querySelector('.site-footer');
+        if (!menuOpen) return;
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = 'hidden';
+        main?.setAttribute('inert', '');
+        footer?.setAttribute('inert', '');
+        return () => {
+            document.body.style.overflow = previousOverflow;
+            main?.removeAttribute('inert');
+            footer?.removeAttribute('inert');
+        };
+    }, [menuOpen]);
+
+    useEffect(() => {
+        const media = window.matchMedia('(min-width: 900px)');
+        const onChange = () => {
+            if (media.matches) setOpenPath(null);
+        };
+        media.addEventListener('change', onChange);
+        return () => media.removeEventListener('change', onChange);
+    }, []);
+
     const close = () => setOpenPath(null);
+    const headerClass = [
+        'site-header',
+        menuOpen ? 'is-menu' : '',
+    ].filter(Boolean).join(' ');
 
     return (
-        <header className="site-header" ref={headerRef}>
+        <header className={headerClass} ref={headerRef}>
             <div className="wrap">
                 <div className="header-bar">
                     <Link to="/" className="brand" onClick={close}>
-                        林敬棠 <small lang="en">Neo</small>
+                        <span>{profile.name.zh}</span>
+                        <span className="brand-en" lang="en">{profile.name.en}</span>
                     </Link>
                     <button
                         type="button"

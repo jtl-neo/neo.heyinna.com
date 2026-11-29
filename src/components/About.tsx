@@ -2,6 +2,7 @@ import { profile } from '../data/profile';
 import { timeline } from '../data/timeline';
 import { displayDate } from '../utils/format';
 import Prose from './Prose';
+import SectionHead from './SectionHead';
 
 export default function About() {
     const education = timeline
@@ -14,14 +15,13 @@ export default function About() {
     return (
         <section className="section" id="about">
             <div className="wrap">
-                <p className="kicker" lang="en">About</p>
-                <h2>關於</h2>
-                <div className="about-lead">
+                <SectionHead index="02" kicker="About" title="關於" />
+                <div className="about-lead reveal">
                     <Prose text={profile.goal} />
                 </div>
 
                 <div className="facts">
-                    <div>
+                    <div className="reveal">
                         <h3>教育</h3>
                         {education.map((item) => (
                             <div className="fact" key={item.title}>
@@ -31,7 +31,7 @@ export default function About() {
                             </div>
                         ))}
                     </div>
-                    <div>
+                    <div className="reveal">
                         <h3>工作</h3>
                         {jobs.map((item) => (
                             <div className="fact" key={item.title}>
@@ -41,7 +41,7 @@ export default function About() {
                             </div>
                         ))}
                     </div>
-                    <div>
+                    <div className="reveal">
                         <h3>專長</h3>
                         <ul className="stack-list">
                             {profile.expertise.map((item) => (
@@ -49,7 +49,7 @@ export default function About() {
                             ))}
                         </ul>
                     </div>
-                    <div>
+                    <div className="reveal">
                         <h3>在校成就</h3>
                         <ul className="stack-list">
                             {profile.achievements.map((item) => (
@@ -57,7 +57,7 @@ export default function About() {
                             ))}
                         </ul>
                     </div>
-                    <div className="span-row">
+                    <div className="span-row reveal">
                         <h3>服務</h3>
                         <ul className="stack-list">
                             {profile.services.map((item) => (

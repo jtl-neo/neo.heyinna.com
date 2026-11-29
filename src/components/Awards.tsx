@@ -1,3 +1,5 @@
+import SectionHead from './SectionHead';
+
 const awards = [
     {
         date: '2024.11',
@@ -25,11 +27,10 @@ export default function Awards() {
     return (
         <section className="section" id="awards">
             <div className="wrap">
-                <p className="kicker" lang="en">Recognition</p>
-                <h2>競賽</h2>
+                <SectionHead index="04" kicker="Recognition" title="競賽" />
                 <ol className="award-list">
                     {awards.map((award) => (
-                        <li key={award.date + award.title}>
+                        <li className="reveal" key={award.date + award.title}>
                             <p className="fact-date">{award.date}</p>
                             <h3>{award.title}</h3>
                             <p>{award.desc}</p>

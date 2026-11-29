@@ -41,8 +41,11 @@ function NotFound() {
 }
 
 function Shell() {
+    const location = useLocation();
+
     return (
         <>
+            <div className="scroll-progress" aria-hidden="true" />
             <a
                 className="skip"
                 href="#content"
@@ -58,12 +61,14 @@ function Shell() {
             <Announcements />
             <Navbar />
             <main id="content" tabIndex={-1}>
-                <Routes>
-                    <Route path="/" element={<Home />} />
-                    <Route path="/projects" element={<ProjectsPage />} />
-                    <Route path="/projects/:id" element={<ProjectDetail />} />
-                    <Route path="*" element={<NotFound />} />
-                </Routes>
+                <div key={location.pathname} className="page-enter">
+                    <Routes>
+                        <Route path="/" element={<Home />} />
+                        <Route path="/projects" element={<ProjectsPage />} />
+                        <Route path="/projects/:id" element={<ProjectDetail />} />
+                        <Route path="*" element={<NotFound />} />
+                    </Routes>
+                </div>
             </main>
             <Footer />
         </>

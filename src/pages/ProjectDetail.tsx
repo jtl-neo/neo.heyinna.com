@@ -78,7 +78,11 @@ export default function ProjectDetail() {
                 <Link to="/projects" className="back">
                     ← 全部作品
                 </Link>
-                <header>
+                <header className="detail-hero">
+                    <h1 className="detail-title">{titleText(project.title)}</h1>
+                    {project.subtitle && (
+                        <p className="subtitle" lang="en">{titleText(project.subtitle)}</p>
+                    )}
                     <p className="detail-meta">
                         <span>
                             角色
@@ -89,10 +93,6 @@ export default function ProjectDetail() {
                             <strong>{displayDate(project.period)}</strong>
                         </span>
                     </p>
-                    <h1 className="detail-title">{titleText(project.title)}</h1>
-                    {project.subtitle && (
-                        <p className="subtitle" lang="en">{titleText(project.subtitle)}</p>
-                    )}
                     {project.tags.length > 0 && (
                         <div className="detail-tags">
                             <InlineList items={project.tags} />
@@ -149,13 +149,13 @@ export default function ProjectDetail() {
                 )}
 
                 <div className="detail-copy">
-                    <section>
+                    <section className="reveal">
                         <h2>專案概述</h2>
                         <Prose text={project.description || project.summary} />
                     </section>
 
                     {project.architecture && project.architecture.length > 0 && (
-                        <section>
+                        <section className="reveal">
                             <h2>系統架構與實現</h2>
                             <ol className="blocks">
                                 {project.architecture.map((block) => (
@@ -169,7 +169,7 @@ export default function ProjectDetail() {
                     )}
 
                     {project.challenges && project.challenges.length > 0 && (
-                        <section>
+                        <section className="reveal">
                             <h2>核心挑戰與洞察</h2>
                             <ol className="blocks">
                                 {project.challenges.map((block) => (
@@ -183,7 +183,7 @@ export default function ProjectDetail() {
                     )}
 
                     {project.highlights && project.highlights.length > 0 && (
-                        <section>
+                        <section className="reveal">
                             <h2>重點</h2>
                             <ul className="result-list">
                                 {project.highlights.map((item) => (
@@ -194,7 +194,7 @@ export default function ProjectDetail() {
                     )}
 
                     {project.results && project.results.length > 0 && (
-                        <section>
+                        <section className="reveal">
                             <h2>主要成果</h2>
                             <ul className="result-list">
                                 {project.results.map((result) => (
@@ -205,7 +205,7 @@ export default function ProjectDetail() {
                     )}
 
                     {project.links && project.links.length > 0 && (
-                        <section>
+                        <section className="reveal">
                             <h2>相關連結</h2>
                             <ul className="link-list">
                                 {project.links.map((link) => (
@@ -222,7 +222,7 @@ export default function ProjectDetail() {
                 </div>
 
                 {(previous || next) && (
-                    <nav className="pager" aria-label="其他作品">
+                    <nav className="pager reveal" aria-label="其他作品">
                         {previous && (
                             <Link to={`/projects/${previous.id}`}>
                                 <span className="pager-kicker">上一件</span>

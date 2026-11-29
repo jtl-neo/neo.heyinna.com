@@ -13,13 +13,10 @@ export default function CompanyList({ items }: { items: Project[] }) {
     return (
         <ul className="index">
             {sorted.map((project) => (
-                <li key={project.id}>
+                <li className="reveal" key={project.id}>
                     <div className="row">
-                        <p className="index-date">
-                            {displayDate(project.period)}
-                            <br />
-                            {project.role}
-                        </p>
+                        <p className="index-date">{displayDate(project.period)}</p>
+                        <p className="index-role">{project.role}</p>
                         <div>
                             <h3 className="index-name">{titleText(project.title)}</h3>
                             <p className="index-summary">{project.summary}</p>

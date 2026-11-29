@@ -1,11 +1,11 @@
 import { profile } from '../data/profile';
+import SectionHead from './SectionHead';
 
 export default function Contact() {
     return (
-        <section className="section" id="contact">
+        <section className="section contact-section" id="contact">
             <div className="wrap">
-                <p className="kicker" lang="en">Contact</p>
-                <h2>聯絡</h2>
+                <SectionHead index="06" kicker="Contact" title="聯絡" />
                 <p className="lede">歡迎聯繫我討論合作機會、技術交流或任何想法</p>
                 <p>
                     <a className="contact-mail" href={`mailto:${profile.email}`}>

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { timeline } from '../data/timeline';
 import { detailProjects } from '../data/projects';
 import { displayDate, titleText } from '../utils/format';
+import SectionHead from './SectionHead';
 
 const categories = [
     { key: 'all', label: '全部' },
@@ -22,8 +23,7 @@ export default function Timeline() {
     return (
         <section className="section" id="experience">
             <div className="wrap">
-                <p className="kicker" lang="en">Experience</p>
-                <h2>經歷</h2>
+                <SectionHead index="03" kicker="Experience" title="經歷" />
                 <div className="filters" role="group" aria-label="經歷分類">
                     {categories.map((category) => (
                         <button
@@ -45,7 +45,7 @@ export default function Timeline() {
                             const label = categories.find((category) => category.key === item.category)?.label;
                             const detailLink = detailProjects.some((project) => project.id === item.link);
                             return (
-                                <li className="tl-item" key={`${item.sortDate}-${item.title}-${index}`}>
+                                <li className="tl-item reveal" key={`${item.sortDate}-${item.title}-${index}`}>
                                     <p className="tl-date">{displayDate(item.date)}</p>
                                     <p className="tl-cat">{label}</p>
                                     <h3 className="tl-title">
