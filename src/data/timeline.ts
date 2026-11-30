@@ -96,7 +96,7 @@ const rawTimeline: TimelineEntry[] = [
     },
     // Work at 文創技研
     {
-        date: '2024.09 - 至今',
+        date: '2024.09 - 2026.09',
         sortDate: 202409,
         title: '文創技研有限公司 — 互動工程師',
         category: 'work',

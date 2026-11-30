@@ -3,7 +3,7 @@ export const profile = {
         zh: '林敬棠',
         en: 'Neo Lin',
     },
-    title: '互動工程師 | Creative Technologist',
+    title: 'Creative Technologist',
     email: 'neo@heyinna.com',
     website: 'https://neo.heyinna.com',
     summary:

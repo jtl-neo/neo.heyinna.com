@@ -20,7 +20,7 @@ function DocumentTitle() {
             description?.setAttribute('content', '林敬棠 Neo Lin 的技術專案與作品。');
             return;
         }
-        document.title = '林敬棠 Neo Lin — 互動工程師';
+        document.title = '林敬棠 Neo Lin — Creative Technologist';
         description?.setAttribute('content', profile.metaDescription);
     }, [pathname]);
 
