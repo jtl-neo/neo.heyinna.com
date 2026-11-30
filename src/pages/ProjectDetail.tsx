@@ -28,7 +28,7 @@ export default function ProjectDetail() {
         const previous = description?.getAttribute('content');
         description?.setAttribute('content', project.summary);
         return () => {
-            document.title = '林敬棠 Neo Lin — 互動工程師';
+            document.title = '林敬棠 Neo Lin — Creative Technologist';
             if (previous) description?.setAttribute('content', previous);
         };
     }, [project]);

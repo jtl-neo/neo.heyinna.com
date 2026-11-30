@@ -10,9 +10,9 @@ export default function Hero() {
                     <span className="intro-en" lang="en">{profile.name.en}</span>
                 </h1>
                 <p className="intro-role">
-                    互動工程師 · 文創技研有限公司
-                    <br />
                     逢甲大學資訊工程學系碩士班 · SAIL 實驗室
+                    <br />
+                    文創技研有限公司 · 互動工程師 · 2024.09 – 2026.09
                 </p>
                 <p className="lede">{profile.summary}</p>
             </div>
