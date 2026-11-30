@@ -65,6 +65,33 @@ const rawProjects: Project[] = [
             '平板操作拍攝',
             '現場立即列印，附 QR code 儲存數位照片',
         ],
+        gallery: [
+            {
+                src: 'projects/wedding-photo-booth/setup.webp',
+                caption: '現場配置',
+                alt: '插畫：婚禮拍照裝置的現場配置，電視、攝影機、平板與印表機',
+            },
+            {
+                src: 'projects/wedding-photo-booth/guests.webp',
+                caption: '賓客拍照',
+                alt: '插畫：賓客在電視前擺姿勢，螢幕顯示即時畫面',
+            },
+            {
+                src: 'projects/wedding-photo-booth/confirm.webp',
+                caption: '平板確認',
+                alt: '插畫：平板上的重拍與確認',
+            },
+            {
+                src: 'projects/wedding-photo-booth/frame-diamond.webp',
+                caption: '相框樣式：藍色菱格',
+                alt: '插畫：藍色菱格邊框的列印照片',
+            },
+            {
+                src: 'projects/wedding-photo-booth/frame-heart.webp',
+                caption: '相框樣式：粉色愛心',
+                alt: '插畫：粉色愛心邊框的列印照片',
+            },
+        ],
     },
     {
         id: 'crowd-density',

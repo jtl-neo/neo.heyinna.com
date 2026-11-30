@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { companyProjects, personalProjects, schoolProjects } from '../data/projects';
-import { displayDate, titleText } from '../utils/format';
+import { displayDate, publicUrl, titleText } from '../utils/format';
 import CompanyList from './CompanyList';
 
 export default function FeaturedProjects() {
@@ -29,6 +29,21 @@ export default function FeaturedProjects() {
                                 <h3>{titleText(project.title)}</h3>
                                 {project.subtitle && (
                                     <p className="subtitle" lang="en">{titleText(project.subtitle)}</p>
+                                )}
+                                {project.gallery?.[0] && (
+                                    <figure className="media">
+                                        <div className="media-frame">
+                                            <img
+                                                src={publicUrl(project.gallery[0].src)}
+                                                alt={project.gallery[0].alt || project.gallery[0].caption || project.title}
+                                                loading="lazy"
+                                                decoding="async"
+                                            />
+                                        </div>
+                                        {project.gallery[0].caption && (
+                                            <figcaption>{project.gallery[0].caption}</figcaption>
+                                        )}
+                                    </figure>
                                 )}
                                 <p className="feature-summary">{project.summary}</p>
                                 <span className="link-arrow">
