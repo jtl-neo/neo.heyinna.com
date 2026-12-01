@@ -94,6 +94,53 @@ const rawProjects: Project[] = [
         ],
     },
     {
+        id: 'ziyunyan-candy-rain',
+        title: '紫雲巖糖果雨',
+        subtitle: '童子葫蘆花燈的內藏投糖機構',
+        role: '個人專案',
+        period: '2026.12',
+        tags: [],
+        summary: '為紫雲巖的童子葫蘆花燈設計內藏投糖機構。停在 CAD 與採購規劃，實物尚未驗證。',
+        ownership: 'personal',
+        featured: false,
+        description:
+            '紫雲巖的童子葫蘆花燈希望能落下糖果。這件個人專案把投糖機構從山體裡的獨立分料機，改做到葫蘆本身：水平六格轉盤承接散裝糖包，固定遮罩隔開出口，整組從底部抽出補料。雙槽預裝也改成一次倒入的散裝料倉。瀏覽器裡的機構模擬用來觀察時序，CAD 用來檢查干涉。案子停在 CAD 與採購規劃，實物原型仍待驗證。',
+        highlights: [
+            '網頁機構模擬（Canvas）',
+            'CAD／FreeCAD 檢查干涉',
+            '有線遙控與本地 Wi-Fi，安全互鎖納入規劃',
+        ],
+        links: [
+            {
+                type: 'demo',
+                url: 'https://jtl-neo.github.io/ziyunyan-candy-rain/',
+                label: '互動模擬',
+            },
+            {
+                type: 'github',
+                url: 'https://github.com/jtl-neo/ziyunyan-candy-rain',
+                label: '原始碼',
+            },
+        ],
+        gallery: [
+            {
+                src: 'projects/ziyunyan-candy-rain/mechanism.webp',
+                caption: '底抽料倉與六格轉盤',
+                alt: '示意圖：底抽式料倉與水平六格轉盤',
+            },
+            {
+                src: 'projects/ziyunyan-candy-rain/extraction.webp',
+                caption: '底抽與旋轉鎖定',
+                alt: '檢查圖：整匣下抽與外圈鎖定',
+            },
+            {
+                src: 'projects/ziyunyan-candy-rain/control.webp',
+                caption: '有線與 Wi-Fi 控制規劃',
+                alt: '規劃圖：有線操作與本地 Wi-Fi',
+            },
+        ],
+    },
+    {
         id: 'crowd-density',
         title: '智慧風速監控與人群密度感測系統',
         subtitle: 'Wind Speed and Crowd Density Monitoring',

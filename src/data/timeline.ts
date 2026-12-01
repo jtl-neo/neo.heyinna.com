@@ -162,6 +162,14 @@ const rawTimeline: TimelineEntry[] = [
         description: '個人專案。為婚禮會場開發拍照互動裝置，拍完可當場列印帶走。',
         link: 'wedding-photo-booth',
     },
+    {
+        date: '2026.12',
+        sortDate: 202612,
+        title: '紫雲巖糖果雨',
+        category: 'freelance',
+        description: '個人專案。為童子葫蘆花燈設計內藏投糖機構，停在 CAD 與採購規劃，實物尚未驗證。',
+        link: 'ziyunyan-candy-rain',
+    },
 ];
 
 export const timeline: TimelineEntry[] = rawTimeline.map(entry => {
