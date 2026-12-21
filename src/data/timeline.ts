@@ -170,6 +170,22 @@ const rawTimeline: TimelineEntry[] = [
         description: '個人專案。為童子葫蘆花燈設計內藏投糖機構，停在 CAD 與採購規劃，實物尚未驗證。',
         link: 'ziyunyan-candy-rain',
     },
+    {
+        date: '2026.12.17',
+        sortDate: 202612,
+        title: '具自癒能力的 RAG 知識庫污染防禦 Agent 系統',
+        category: 'project',
+        description: '逢甲大學隊伍「資安101」，與隊友陳柏諭共同完成。',
+        link: 'rag-defense-agent',
+    },
+    {
+        date: '2026.12.17',
+        sortDate: 202612,
+        title: '資策會 AI 創新實戰大賽 — AI 創新精銳獎（佳作）',
+        category: 'award',
+        description: '「智策 AI：2026 資策會 AI 創新實戰大賽」。隊伍「資安101」，2026/12/17 於民生科服大樓決賽成果發表。',
+        link: 'rag-defense-agent',
+    },
 ];
 
 export const timeline: TimelineEntry[] = rawTimeline.map(entry => {

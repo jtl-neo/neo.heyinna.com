@@ -163,6 +163,51 @@ const rawProjects: Project[] = [
         featured: false,
     },
     {
+        id: 'rag-defense-agent',
+        title: '具自癒能力的 RAG 知識庫污染防禦 Agent 系統',
+        subtitle: 'A Self-Healing Defense Agent against Knowledge Base Poisoning in RAG Systems',
+        role: '與隊友陳柏諭共同完成',
+        period: '2026.12',
+        tags: ['RAG Security', 'AI Agent', 'LLM Security'],
+        summary:
+            '「智策 AI：2026 資策會 AI 創新實戰大賽」作品。目標是讓有問題的文件版本停得下、查得到、救得回。',
+        ownership: 'school',
+        featured: false,
+        description:
+            '隨著 RAG（Retrieval-Augmented Generation）應用於產業，例如醫療知識查詢與輔助問診等高敏感場景，知識庫的安全性與可信度成為關鍵挑戰。本專案的目標是「讓有問題的文件版本停得下、查得到、救得回」。\n\n方法上突破傳統單次查詢防禦的限制，透過持續偵測、風險證據累積、主動隔離與復原機制，讓 RAG 系統從被動防禦走向具備自癒能力的主動安全治理。工作涵蓋文獻研究、方法設計、系統開發到實驗驗證，將研究構想轉化為實際運作的系統。\n\n本作為逢甲大學隊伍「資安101」的參賽作品，與隊友陳柏諭共同完成。歷經一個半月 Mentor 實戰輔導後，於 2026 年 12 月 17 日在民生科服大樓進行決賽成果發表，並獲「智策 AI：2026 資策會 AI 創新實戰大賽」AI 創新精銳獎（佳作）。',
+        highlights: [
+            '持續偵測、風險證據累積、主動隔離與復原',
+            '文獻研究、方法設計、系統開發與實驗驗證',
+        ],
+        results: [
+            '「智策 AI：2026 資策會 AI 創新實戰大賽」AI 創新精銳獎（佳作）',
+        ],
+        links: [
+            {
+                type: 'website',
+                url: 'https://www.iii.org.tw/zh-TW/join-us/careers-news/4c945985-0fca-4108-9b7c-800b7babae20',
+                label: '資策會得獎公告',
+            },
+            {
+                type: 'other',
+                url: 'https://www.linkedin.com/feed/update/urn:li:activity:7539288820735705089/',
+                label: 'LinkedIn 貼文',
+            },
+        ],
+        gallery: [
+            {
+                src: 'projects/rag-defense-agent/presentation.webp',
+                caption: '決賽成果發表',
+                alt: '林敬棠在決賽現場，於「具自癒能力的 RAG 知識庫污染防禦 Agent 系統」投影片前發表成果',
+            },
+            {
+                src: 'projects/rag-defense-agent/award.webp',
+                caption: 'AI 創新精銳獎頒獎',
+                alt: '頒獎現場，隊伍手持「2026 資策會 AI 創新實戰大賽 AI 創新精銳獎」獎板',
+            },
+        ],
+    },
+    {
         id: 'ai-guide-liv3r',
         title: 'AI 多模態導覽員「璃兒」',
         subtitle: 'Multi-modal AI Tour Guide "Lier"',
