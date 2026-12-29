@@ -199,6 +199,10 @@ const rawProjects: Project[] = [
         period: '2025.12 - 2026.02',
         tags: [],
         summary: '2026 中臺灣燈會主燈秀。負責統整燈光、機械、音效與多媒體播放。',
+        cover: {
+            src: 'projects/central-control-system/main-show.webp',
+            alt: '2026 中臺灣燈會主燈秀現場，觀眾舉起手機拍攝燈組與光束',
+        },
         ownership: 'company',
     },
     {
