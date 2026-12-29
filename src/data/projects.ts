@@ -20,7 +20,8 @@ export interface Project {
     summary: string;
     /** Company work stays summary-only. School and personal work can be detailed. */
     ownership: 'company' | 'school' | 'personal';
-    featured: boolean;
+    /** Home page thumbnail; falls back to the first gallery image. */
+    cover?: GalleryImage;
     description?: string;
     architecture?: { title: string; content: string }[];
     challenges?: { title: string; content: string }[];
@@ -40,7 +41,6 @@ const rawProjects: Project[] = [
         tags: [],
         summary: '於台北數位藝術節安裝人流監控裝置，協助活動廠商掌握出入口人流。',
         ownership: 'personal',
-        featured: false,
         description:
             '活動廠商需要掌握會場出入口的人流。這件個人接案負責安裝與部署，於 2026 台北數位藝術節現場計數進出人數，並把結果交到授權人員可登入的雲端儀表板。',
         highlights: [
@@ -51,34 +51,76 @@ const rawProjects: Project[] = [
     },
     {
         id: 'wedding-photo-booth',
-        title: '婚禮會場拍照互動裝置',
+        title: '婚禮迎賓互動拍照裝置',
         role: '個人專案',
-        period: '2026.11.22',
-        tags: [],
-        summary: '為婚禮會場開發拍照互動裝置，拍完可當場列印帶走。',
+        period: '2026.10 - 2026.12',
+        tags: ['Node.js', 'Swift', 'SQLite', 'Google Drive'],
+        summary: '為婚禮入口做的自助拍照裝置，拍照與列印分開排隊。2026.11.22 婚禮當天實際使用，拍攝 104 組、列印 98 張。',
         ownership: 'personal',
-        featured: false,
         description:
-            '賓客希望留下一張可以帶走的合照。這件個人專案為婚禮會場做了一套拍照裝置：攝影機拍攝來賓，電視同時顯示即時畫面與參考姿勢，來賓用平板操作並按下快門。拍完後立刻在現場列印，照片附有 QR code，掃描即可儲存數位檔。',
+            '約 250 位賓客要在一到兩小時內入場，門口空間有限。新人希望賓客帶走合照、自己也留一份，又擔心排隊塞住、長輩不會操作，以及每張約一分鐘的列印太慢。\n\n做法是把拍照和列印分開：賓客在 iPad 選人數、拍照、兩張選一張，電視同步顯示引導與倒數；照片先存在本機，再於背景排隊列印與備份到 Google Drive，並可用 QR code 下載。\n\n系統由我一人開發，並作為逢甲大學高等軟體工程課程的期末題目，由四人一組發表。開發過程使用 AI 協助整理需求與實作，需求與驗收由人決定。',
+        architecture: [
+            {
+                title: '一台 Mac 主機',
+                content: 'Node 伺服器以 HTTP／SSE 同步 iPad 與電視，SQLite 與本機檔案保存紀錄和照片。只有備份與下載需要網際網路。',
+            },
+            {
+                title: '相機與列印',
+                content: 'Swift 原生工具控制 Insta360 Link 2 Pro 與影像合成，經 CUPS 送到 Canon SELPHY CP1500。',
+            },
+            {
+                title: '四個介面',
+                content: '賓客自助頁、電視畫面、工作人員操作台與本機管理頁，權限依角色分開。',
+            },
+        ],
+        challenges: [
+            {
+                title: '雲端出問題時流程卡住',
+                content: '婚禮當天雲端資料夾權限被更動，確認按不下去。之後改成先存本機、直接接待下一組，雲端恢復後自動補傳。',
+            },
+            {
+                title: '功能做了，使用者沒找到',
+                content: '快速拍照按鈕不在主畫面，簡易模式也沒開，每組多等 30 到 60 秒。列印要等約 5 到 10 分鐘，印好的照片常忘了拿。這些仍列為待改善。',
+            },
+        ],
+        results: [
+            '婚禮當天拍攝 104 組，確認 92 組，列印 98 張（含重印 6 張）',
+            '244 項 Node 測試全數通過，行覆蓋率 93.38%',
+        ],
         highlights: [
-            '電視顯示即時畫面與參考姿勢',
-            '平板操作拍攝',
-            '現場立即列印，附 QR code 儲存數位照片',
+            '拍照與列印分開排隊',
+            '重複點擊確認只建立一份列印工作',
+            '雲端故障時照常拍攝，恢復後補傳',
         ],
         gallery: [
             {
                 src: 'projects/wedding-photo-booth/setup.webp',
-                caption: '現場配置',
-                alt: '插畫：婚禮拍照裝置的現場配置，電視、攝影機、平板與印表機',
+                caption: '現場配置示意圖（AI 生成）',
+                alt: 'AI 生成的現場配置示意圖：電視立架、相機、印表機與迎賓飲料桌',
+            },
+            {
+                src: 'projects/wedding-photo-booth/ui-tv-idle.webp',
+                caption: '電視待機畫面',
+                alt: '電視待機畫面：今天，一起入鏡',
+            },
+            {
+                src: 'projects/wedding-photo-booth/ui-ipad-flow.webp',
+                caption: '賓客 iPad 四步驟',
+                alt: 'iPad 畫面：選人數、倒數、兩張選一、取件編號',
+            },
+            {
+                src: 'projects/wedding-photo-booth/ui-tv-compare.webp',
+                caption: '電視比較兩張照片（測試圖）',
+                alt: '電視畫面並排顯示兩張測試照片供選擇',
             },
             {
                 src: 'projects/wedding-photo-booth/guests.webp',
-                caption: '賓客拍照',
+                caption: '示意插圖：賓客拍照',
                 alt: '插畫：賓客在電視前擺姿勢，螢幕顯示即時畫面',
             },
             {
                 src: 'projects/wedding-photo-booth/confirm.webp',
-                caption: '平板確認',
+                caption: '示意插圖：平板確認',
                 alt: '插畫：平板上的重拍與確認',
             },
             {
@@ -102,7 +144,6 @@ const rawProjects: Project[] = [
         tags: [],
         summary: '為紫雲巖的童子葫蘆花燈設計內藏投糖機構。停在 CAD 與採購規劃，實物尚未驗證。',
         ownership: 'personal',
-        featured: false,
         description:
             '紫雲巖的童子葫蘆花燈希望能落下糖果。這件個人專案把投糖機構從山體裡的獨立分料機，改做到葫蘆本身：水平六格轉盤承接散裝糖包，固定遮罩隔開出口，整組從底部抽出補料。雙槽預裝也改成一次倒入的散裝料倉。瀏覽器裡的機構模擬用來觀察時序，CAD 用來檢查干涉。案子停在 CAD 與採購規劃，實物原型仍待驗證。',
         highlights: [
@@ -149,7 +190,6 @@ const rawProjects: Project[] = [
         tags: ['IoT'],
         summary: '2026 中臺灣燈會。負責風速監控與人群密度感測，供現場管理使用。',
         ownership: 'company',
-        featured: false,
     },
     {
         id: 'central-control-system',
@@ -160,7 +200,6 @@ const rawProjects: Project[] = [
         tags: [],
         summary: '2026 中臺灣燈會主燈秀。負責統整燈光、機械、音效與多媒體播放。',
         ownership: 'company',
-        featured: false,
     },
     {
         id: 'rag-defense-agent',
@@ -172,7 +211,6 @@ const rawProjects: Project[] = [
         summary:
             '「智策 AI：2026 資策會 AI 創新實戰大賽」作品。目標是讓有問題的文件版本停得下、查得到、救得回。',
         ownership: 'school',
-        featured: false,
         description:
             '隨著 RAG（Retrieval-Augmented Generation）應用於產業，例如醫療知識查詢與輔助問診等高敏感場景，知識庫的安全性與可信度成為關鍵挑戰。本專案的目標是「讓有問題的文件版本停得下、查得到、救得回」。\n\n方法上突破傳統單次查詢防禦的限制，透過持續偵測、風險證據累積、主動隔離與復原機制，讓 RAG 系統從被動防禦走向具備自癒能力的主動安全治理。工作涵蓋文獻研究、方法設計、系統開發到實驗驗證，將研究構想轉化為實際運作的系統。\n\n本作為逢甲大學隊伍「資安101」的參賽作品，與隊友陳柏諭共同完成。歷經一個半月 Mentor 實戰輔導後，於 2026 年 12 月 17 日在民生科服大樓進行決賽成果發表，並獲「智策 AI：2026 資策會 AI 創新實戰大賽」AI 創新精銳獎（佳作）。',
         highlights: [
@@ -215,8 +253,11 @@ const rawProjects: Project[] = [
         period: '2023.09 - 2024.05',
         tags: ['LLM', 'RAG', 'Emotion AI', 'Voice Synthesis', 'Gemini 1.5', 'BERT', 'Bert-VITS 2'],
         summary: '整合語意理解、情感解析與語音合成，開發具備情感表達的 AI 導覽代理人。',
+        cover: {
+            src: 'https://i.ytimg.com/vi/4WYohvtWscY/hqdefault.jpg',
+            alt: 'AI 多模態導覽員「璃兒」示範影片畫面',
+        },
         ownership: 'school',
-        featured: true,
         description:
             '探索 AI 在導覽服務中的應用潛力，開發具備情感理解與語意邏輯的數位導覽代理人。',
         architecture: [
@@ -257,7 +298,6 @@ const rawProjects: Project[] = [
         tags: ['Computer Vision', 'Interactive', 'Installation'],
         summary: '為中臺灣燈會開發大規模影像辨識互動裝置，提供萬人級即時互動體驗。',
         ownership: 'company',
-        featured: false,
     },
     {
         id: 'smart-ops-platform',
@@ -268,7 +308,6 @@ const rawProjects: Project[] = [
         tags: ['IoT'],
         summary: '主導開發智慧營運平台，包含管理平台、工作人員管理 APP、人流偵測系統及活動園區導覽地圖。',
         ownership: 'company',
-        featured: false,
     },
     {
         id: 'lantern-2026-interactive',
@@ -279,7 +318,6 @@ const rawProjects: Project[] = [
         tags: ['Interactive', 'Installation', 'IoT'],
         summary: '為 2026 中臺灣燈會民政局燈區開發互動裝置。',
         ownership: 'company',
-        featured: false,
     },
     {
         id: 'dajia-stream-ar',
@@ -290,7 +328,6 @@ const rawProjects: Project[] = [
         tags: ['AR', 'Education', 'Unity'],
         summary: '結合擴增實境技術，為大甲溪流域開發互動學習平台，提升環境教育成效。',
         ownership: 'school',
-        featured: false,
     },
     {
         id: 'wanda-powerplant',
@@ -301,7 +338,6 @@ const rawProjects: Project[] = [
         tags: ['Education', 'Interactive', 'VR'],
         summary: '為萬大發電廠打造環境教育互動場域，結合數位技術提升學習體驗。',
         ownership: 'school',
-        featured: false,
     },
     {
         id: 'vr-teaching',
@@ -313,7 +349,6 @@ const rawProjects: Project[] = [
         summary: '虛擬實境教學應用教材開發與教學實施計畫，探索 VR 在教育中的應用。三案教材上架教育大市集。',
         results: ['三案教材上架教育大市集'],
         ownership: 'school',
-        featured: false,
         links: [
             {
                 type: 'youtube',
@@ -341,7 +376,6 @@ const rawProjects: Project[] = [
         tags: ['MR', 'CMS', 'Unity'],
         summary: '開發可透過 CMS 管理內容的混合實境導覽平台，降低非技術人員的內容管理門檻。',
         ownership: 'school',
-        featured: false,
     },
 ];
 
@@ -361,3 +395,11 @@ export const schoolProjects = projects
 export const personalProjects = projects.filter((project) => project.ownership === 'personal');
 export const companyProjects = projects.filter((project) => project.ownership === 'company');
 export const detailProjects = [...personalProjects, ...schoolProjects];
+
+/** Representative work shown on the home page, in this order. */
+export const homeProjects = [
+    'rag-defense-agent',
+    'ai-guide-liv3r',
+    'wedding-photo-booth',
+    'central-control-system',
+].flatMap((id) => projects.filter((project) => project.id === id));
