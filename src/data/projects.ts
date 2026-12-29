@@ -51,33 +51,76 @@ const rawProjects: Project[] = [
     },
     {
         id: 'wedding-photo-booth',
-        title: '婚禮會場拍照互動裝置',
-        role: '個人專案',
-        period: '2026.11.22',
-        tags: [],
-        summary: '為婚禮會場開發拍照互動裝置，拍完可當場列印帶走。',
-        ownership: 'personal',
+        title: '婚禮迎賓互動拍照裝置',
+        role: '四人團隊（高等軟體工程期末專案）',
+        period: '2026.10 - 2026.12',
+        tags: ['Node.js', 'Swift', 'SQLite', 'Google Drive'],
+        summary: '為婚禮入口做的自助拍照裝置，拍照與列印分開排隊。2026.11.22 婚禮當天實際使用，拍攝 104 組、列印 98 張。',
+        ownership: 'school',
         description:
-            '賓客希望留下一張可以帶走的合照。這件個人專案為婚禮會場做了一套拍照裝置：攝影機拍攝來賓，電視同時顯示即時畫面與參考姿勢，來賓用平板操作並按下快門。拍完後立刻在現場列印，照片附有 QR code，掃描即可儲存數位檔。',
+            '約 250 位賓客要在一到兩小時內入場，門口空間有限。新人希望賓客帶走合照、自己也留一份，又擔心排隊塞住、長輩不會操作，以及每張約一分鐘的列印太慢。\n\n做法是把拍照和列印分開：賓客在 iPad 選人數、拍照、兩張選一張，電視同步顯示引導與倒數；照片先存在本機，再於背景排隊列印與備份到 Google Drive，並可用 QR code 下載。\n\n本作是逢甲大學高等軟體工程課程的四人團隊期末專案。開發過程使用 AI 協助整理需求與實作，需求與驗收由人決定。',
+        architecture: [
+            {
+                title: '一台 Mac 主機',
+                content: 'Node 伺服器以 HTTP／SSE 同步 iPad 與電視，SQLite 與本機檔案保存紀錄和照片。只有備份與下載需要網際網路。',
+            },
+            {
+                title: '相機與列印',
+                content: 'Swift 原生工具控制 Insta360 Link 2 Pro 與影像合成，經 CUPS 送到 Canon SELPHY CP1500。',
+            },
+            {
+                title: '四個介面',
+                content: '賓客自助頁、電視畫面、工作人員操作台與本機管理頁，權限依角色分開。',
+            },
+        ],
+        challenges: [
+            {
+                title: '雲端出問題時流程卡住',
+                content: '婚禮當天雲端資料夾權限被更動，確認按不下去。之後改成先存本機、直接接待下一組，雲端恢復後自動補傳。',
+            },
+            {
+                title: '功能做了，使用者沒找到',
+                content: '快速拍照按鈕不在主畫面，簡易模式也沒開，每組多等 30 到 60 秒。列印要等約 5 到 10 分鐘，印好的照片常忘了拿。這些仍列為待改善。',
+            },
+        ],
+        results: [
+            '婚禮當天拍攝 104 組，確認 92 組，列印 98 張（含重印 6 張）',
+            '244 項 Node 測試全數通過，行覆蓋率 93.38%',
+        ],
         highlights: [
-            '電視顯示即時畫面與參考姿勢',
-            '平板操作拍攝',
-            '現場立即列印，附 QR code 儲存數位照片',
+            '拍照與列印分開排隊',
+            '重複點擊確認只建立一份列印工作',
+            '雲端故障時照常拍攝，恢復後補傳',
         ],
         gallery: [
             {
+                src: 'projects/wedding-photo-booth/ui-tv-idle.webp',
+                caption: '電視待機畫面',
+                alt: '電視待機畫面：今天，一起入鏡',
+            },
+            {
+                src: 'projects/wedding-photo-booth/ui-ipad-flow.webp',
+                caption: '賓客 iPad 四步驟',
+                alt: 'iPad 畫面：選人數、倒數、兩張選一、取件編號',
+            },
+            {
+                src: 'projects/wedding-photo-booth/ui-tv-compare.webp',
+                caption: '電視比較兩張照片（測試圖）',
+                alt: '電視畫面並排顯示兩張測試照片供選擇',
+            },
+            {
                 src: 'projects/wedding-photo-booth/setup.webp',
-                caption: '現場配置',
+                caption: '示意插圖：現場配置',
                 alt: '插畫：婚禮拍照裝置的現場配置，電視、攝影機、平板與印表機',
             },
             {
                 src: 'projects/wedding-photo-booth/guests.webp',
-                caption: '賓客拍照',
+                caption: '示意插圖：賓客拍照',
                 alt: '插畫：賓客在電視前擺姿勢，螢幕顯示即時畫面',
             },
             {
                 src: 'projects/wedding-photo-booth/confirm.webp',
-                caption: '平板確認',
+                caption: '示意插圖：平板確認',
                 alt: '插畫：平板上的重拍與確認',
             },
             {
