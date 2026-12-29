@@ -1,3 +1,5 @@
+import { profile } from '../data/profile';
+
 const awards = [
     {
         date: '2026.12',
@@ -31,7 +33,7 @@ export default function Awards() {
         <section className="section" id="awards">
             <div className="wrap">
                 <p className="kicker" lang="en">Recognition</p>
-                <h2>競賽</h2>
+                <h2>競賽與榮譽</h2>
                 <ol className="award-list">
                     {awards.map((award) => (
                         <li key={award.date + award.title}>
@@ -41,6 +43,10 @@ export default function Awards() {
                         </li>
                     ))}
                 </ol>
+                <div className="honors">
+                    <p className="fact-date">{profile.honors.school}</p>
+                    <p>{profile.honors.items.join('、')}</p>
+                </div>
             </div>
         </section>
     );

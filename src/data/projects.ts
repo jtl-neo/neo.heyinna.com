@@ -20,7 +20,8 @@ export interface Project {
     summary: string;
     /** Company work stays summary-only. School and personal work can be detailed. */
     ownership: 'company' | 'school' | 'personal';
-    featured: boolean;
+    /** Home page thumbnail; falls back to the first gallery image. */
+    cover?: GalleryImage;
     description?: string;
     architecture?: { title: string; content: string }[];
     challenges?: { title: string; content: string }[];
@@ -40,7 +41,6 @@ const rawProjects: Project[] = [
         tags: [],
         summary: '於台北數位藝術節安裝人流監控裝置，協助活動廠商掌握出入口人流。',
         ownership: 'personal',
-        featured: false,
         description:
             '活動廠商需要掌握會場出入口的人流。這件個人接案負責安裝與部署，於 2026 台北數位藝術節現場計數進出人數，並把結果交到授權人員可登入的雲端儀表板。',
         highlights: [
@@ -57,7 +57,6 @@ const rawProjects: Project[] = [
         tags: [],
         summary: '為婚禮會場開發拍照互動裝置，拍完可當場列印帶走。',
         ownership: 'personal',
-        featured: false,
         description:
             '賓客希望留下一張可以帶走的合照。這件個人專案為婚禮會場做了一套拍照裝置：攝影機拍攝來賓，電視同時顯示即時畫面與參考姿勢，來賓用平板操作並按下快門。拍完後立刻在現場列印，照片附有 QR code，掃描即可儲存數位檔。',
         highlights: [
@@ -102,7 +101,6 @@ const rawProjects: Project[] = [
         tags: [],
         summary: '為紫雲巖的童子葫蘆花燈設計內藏投糖機構。停在 CAD 與採購規劃，實物尚未驗證。',
         ownership: 'personal',
-        featured: false,
         description:
             '紫雲巖的童子葫蘆花燈希望能落下糖果。這件個人專案把投糖機構從山體裡的獨立分料機，改做到葫蘆本身：水平六格轉盤承接散裝糖包，固定遮罩隔開出口，整組從底部抽出補料。雙槽預裝也改成一次倒入的散裝料倉。瀏覽器裡的機構模擬用來觀察時序，CAD 用來檢查干涉。案子停在 CAD 與採購規劃，實物原型仍待驗證。',
         highlights: [
@@ -149,7 +147,6 @@ const rawProjects: Project[] = [
         tags: ['IoT'],
         summary: '2026 中臺灣燈會。負責風速監控與人群密度感測，供現場管理使用。',
         ownership: 'company',
-        featured: false,
     },
     {
         id: 'central-control-system',
@@ -160,7 +157,6 @@ const rawProjects: Project[] = [
         tags: [],
         summary: '2026 中臺灣燈會主燈秀。負責統整燈光、機械、音效與多媒體播放。',
         ownership: 'company',
-        featured: false,
     },
     {
         id: 'rag-defense-agent',
@@ -172,7 +168,6 @@ const rawProjects: Project[] = [
         summary:
             '「智策 AI：2026 資策會 AI 創新實戰大賽」作品。目標是讓有問題的文件版本停得下、查得到、救得回。',
         ownership: 'school',
-        featured: false,
         description:
             '隨著 RAG（Retrieval-Augmented Generation）應用於產業，例如醫療知識查詢與輔助問診等高敏感場景，知識庫的安全性與可信度成為關鍵挑戰。本專案的目標是「讓有問題的文件版本停得下、查得到、救得回」。\n\n方法上突破傳統單次查詢防禦的限制，透過持續偵測、風險證據累積、主動隔離與復原機制，讓 RAG 系統從被動防禦走向具備自癒能力的主動安全治理。工作涵蓋文獻研究、方法設計、系統開發到實驗驗證，將研究構想轉化為實際運作的系統。\n\n本作為逢甲大學隊伍「資安101」的參賽作品，與隊友陳柏諭共同完成。歷經一個半月 Mentor 實戰輔導後，於 2026 年 12 月 17 日在民生科服大樓進行決賽成果發表，並獲「智策 AI：2026 資策會 AI 創新實戰大賽」AI 創新精銳獎（佳作）。',
         highlights: [
@@ -215,8 +210,11 @@ const rawProjects: Project[] = [
         period: '2023.09 - 2024.05',
         tags: ['LLM', 'RAG', 'Emotion AI', 'Voice Synthesis', 'Gemini 1.5', 'BERT', 'Bert-VITS 2'],
         summary: '整合語意理解、情感解析與語音合成，開發具備情感表達的 AI 導覽代理人。',
+        cover: {
+            src: 'https://i.ytimg.com/vi/4WYohvtWscY/hqdefault.jpg',
+            alt: 'AI 多模態導覽員「璃兒」示範影片畫面',
+        },
         ownership: 'school',
-        featured: true,
         description:
             '探索 AI 在導覽服務中的應用潛力，開發具備情感理解與語意邏輯的數位導覽代理人。',
         architecture: [
@@ -257,7 +255,6 @@ const rawProjects: Project[] = [
         tags: ['Computer Vision', 'Interactive', 'Installation'],
         summary: '為中臺灣燈會開發大規模影像辨識互動裝置，提供萬人級即時互動體驗。',
         ownership: 'company',
-        featured: false,
     },
     {
         id: 'smart-ops-platform',
@@ -268,7 +265,6 @@ const rawProjects: Project[] = [
         tags: ['IoT'],
         summary: '主導開發智慧營運平台，包含管理平台、工作人員管理 APP、人流偵測系統及活動園區導覽地圖。',
         ownership: 'company',
-        featured: false,
     },
     {
         id: 'lantern-2026-interactive',
@@ -279,7 +275,6 @@ const rawProjects: Project[] = [
         tags: ['Interactive', 'Installation', 'IoT'],
         summary: '為 2026 中臺灣燈會民政局燈區開發互動裝置。',
         ownership: 'company',
-        featured: false,
     },
     {
         id: 'dajia-stream-ar',
@@ -290,7 +285,6 @@ const rawProjects: Project[] = [
         tags: ['AR', 'Education', 'Unity'],
         summary: '結合擴增實境技術，為大甲溪流域開發互動學習平台，提升環境教育成效。',
         ownership: 'school',
-        featured: false,
     },
     {
         id: 'wanda-powerplant',
@@ -301,7 +295,6 @@ const rawProjects: Project[] = [
         tags: ['Education', 'Interactive', 'VR'],
         summary: '為萬大發電廠打造環境教育互動場域，結合數位技術提升學習體驗。',
         ownership: 'school',
-        featured: false,
     },
     {
         id: 'vr-teaching',
@@ -313,7 +306,6 @@ const rawProjects: Project[] = [
         summary: '虛擬實境教學應用教材開發與教學實施計畫，探索 VR 在教育中的應用。三案教材上架教育大市集。',
         results: ['三案教材上架教育大市集'],
         ownership: 'school',
-        featured: false,
         links: [
             {
                 type: 'youtube',
@@ -341,7 +333,6 @@ const rawProjects: Project[] = [
         tags: ['MR', 'CMS', 'Unity'],
         summary: '開發可透過 CMS 管理內容的混合實境導覽平台，降低非技術人員的內容管理門檻。',
         ownership: 'school',
-        featured: false,
     },
 ];
 
@@ -361,3 +352,11 @@ export const schoolProjects = projects
 export const personalProjects = projects.filter((project) => project.ownership === 'personal');
 export const companyProjects = projects.filter((project) => project.ownership === 'company');
 export const detailProjects = [...personalProjects, ...schoolProjects];
+
+/** Representative work shown on the home page, in this order. */
+export const homeProjects = [
+    'rag-defense-agent',
+    'ai-guide-liv3r',
+    'wedding-photo-booth',
+    'central-control-system',
+].flatMap((id) => projects.filter((project) => project.id === id));

@@ -7,7 +7,7 @@ export const profile = {
     email: 'neo@heyinna.com',
     website: 'https://neo.heyinna.com',
     summary:
-        '我是 Neo，一位以人為本的 Creative Technologist。我相信好的科技應該從「人」開始：先弄懂現場的人需要什麼，再把需求轉成一套真正跑得起來的系統。從感測硬體、AI 視覺、後端到前端介面，我都能一手包辦，所以能把一個想法從草圖一路做到現場落地，從元宵燈會的萬人級互動，到 VR 教材與活動人流監控都是這樣完成的。',
+        '我是 Neo，一位以人為本的 Creative Technologist。先弄懂現場的人需要什麼，再把想法從感測硬體、AI 視覺到前後端，一路做到現場落地。',
     goal: '目前就讀逢甲大學資訊工程學系碩士班，SAIL 實驗室，把在現場累積的經驗帶進研究，繼續往人機互動深耕。',
     metaDescription:
         '我是 Neo，一位以人為本的 Creative Technologist。先弄懂現場的人需要什麼，再把想法從草圖做到現場落地。目前就讀逢甲大學資訊工程學系碩士班，SAIL 實驗室。',
@@ -42,16 +42,10 @@ export const profile = {
         '教育大數據學分學程',
         '互動機器人應用微型學分學程',
     ],
-    achievements: [
-        {
-            school: '逢甲大學碩士班',
-            items: ['2026 資策會 AI 創新實戰大賽 — AI 創新精銳獎（佳作）'],
-        },
-        {
-            school: '台中教育大學學士班',
-            items: ['智育獎（系排第一）', '德育獎（班級貢獻）', '校友總會獎學金'],
-        },
-    ],
+    honors: {
+        school: '台中教育大學學士班',
+        items: ['智育獎（系排第一）', '德育獎（班級貢獻）', '校友總會獎學金'],
+    },
     services: [
         '畢業展總召集人',
         '學生聯合展覽總召集人',
