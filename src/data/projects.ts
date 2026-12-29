@@ -94,6 +94,11 @@ const rawProjects: Project[] = [
         ],
         gallery: [
             {
+                src: 'projects/wedding-photo-booth/setup.webp',
+                caption: '現場配置示意圖（AI 生成）',
+                alt: 'AI 生成的現場配置示意圖：電視立架、相機、印表機與迎賓飲料桌',
+            },
+            {
                 src: 'projects/wedding-photo-booth/ui-tv-idle.webp',
                 caption: '電視待機畫面',
                 alt: '電視待機畫面：今天，一起入鏡',
@@ -107,11 +112,6 @@ const rawProjects: Project[] = [
                 src: 'projects/wedding-photo-booth/ui-tv-compare.webp',
                 caption: '電視比較兩張照片（測試圖）',
                 alt: '電視畫面並排顯示兩張測試照片供選擇',
-            },
-            {
-                src: 'projects/wedding-photo-booth/setup.webp',
-                caption: '示意插圖：現場配置',
-                alt: '插畫：婚禮拍照裝置的現場配置，電視、攝影機、平板與印表機',
             },
             {
                 src: 'projects/wedding-photo-booth/guests.webp',
