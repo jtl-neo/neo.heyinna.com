@@ -145,9 +145,9 @@ const rawProjects: Project[] = [
         title: '智慧風速監控與人群密度感測系統',
         subtitle: 'Wind Speed and Crowd Density Monitoring',
         role: '主導開發工程師',
-        period: '2025.11 - now',
+        period: '2025.11 - 2026.02',
         tags: ['IoT'],
-        summary: '2026 中臺灣元宵燈會。負責風速監控與人群密度感測，供現場管理使用。',
+        summary: '2026 中臺灣燈會。負責風速監控與人群密度感測，供現場管理使用。',
         ownership: 'company',
         featured: false,
     },
@@ -158,7 +158,7 @@ const rawProjects: Project[] = [
         role: '主導開發工程師',
         period: '2025.12 - 2026.02',
         tags: [],
-        summary: '2026 中台灣燈會主燈秀。負責統整燈光、機械、音效與多媒體播放。',
+        summary: '2026 中臺灣燈會主燈秀。負責統整燈光、機械、音效與多媒體播放。',
         ownership: 'company',
         featured: false,
     },
@@ -250,7 +250,7 @@ const rawProjects: Project[] = [
     },
     {
         id: 'lantern-festival-2024',
-        title: '中臺灣燈會影像辨識互動裝置',
+        title: '2025 中臺灣燈會影像辨識互動裝置',
         subtitle: 'Central Taiwan Lantern Festival Interactive Installation',
         role: '互動工程師',
         period: '2024.12 - 2025.02',
@@ -272,12 +272,12 @@ const rawProjects: Project[] = [
     },
     {
         id: 'lantern-2026-interactive',
-        title: '2026 台灣元宵燈會 民政局燈區互動裝置',
-        subtitle: '2026 Taiwan Lantern Festival Interactive Zone',
+        title: '2026 中臺灣燈會 民政局燈區互動裝置',
+        subtitle: '2026 Central Taiwan Lantern Festival Interactive Zone',
         role: '互動工程師',
         period: '2025.11 - 2026.01',
         tags: ['Interactive', 'Installation', 'IoT'],
-        summary: '為 2026 台中台灣元宵燈會民政局燈區開發互動裝置。',
+        summary: '為 2026 中臺灣燈會民政局燈區開發互動裝置。',
         ownership: 'company',
         featured: false,
     },
@@ -286,7 +286,7 @@ const rawProjects: Project[] = [
         title: '大甲溪 AR 互動學習平台',
         subtitle: 'Dajia Stream AR Interactive Learning Platform',
         role: '開發工程師',
-        period: '2020.01 - 2021.06',
+        period: '2020.11 - 2021.06',
         tags: ['AR', 'Education', 'Unity'],
         summary: '結合擴增實境技術，為大甲溪流域開發互動學習平台，提升環境教育成效。',
         ownership: 'school',
@@ -310,7 +310,8 @@ const rawProjects: Project[] = [
         role: '開發工程師',
         period: '2022.03 - 2024.06',
         tags: ['VR', 'Education', 'Unity'],
-        summary: '虛擬實境教學應用教材開發與教學實施計畫，探索 VR 在教育中的應用。',
+        summary: '虛擬實境教學應用教材開發與教學實施計畫，探索 VR 在教育中的應用。三案教材上架教育大市集。',
+        results: ['三案教材上架教育大市集'],
         ownership: 'school',
         featured: false,
         links: [
@@ -353,7 +354,10 @@ export const projects: Project[] = rawProjects.map((project) => {
     return project;
 });
 
-export const schoolProjects = projects.filter((project) => project.ownership === 'school');
+// Newest first, by start date ("YYYY.MM" sorts correctly as text).
+export const schoolProjects = projects
+    .filter((project) => project.ownership === 'school')
+    .sort((a, b) => b.period.localeCompare(a.period));
 export const personalProjects = projects.filter((project) => project.ownership === 'personal');
 export const companyProjects = projects.filter((project) => project.ownership === 'company');
-export const detailProjects = projects.filter((project) => project.ownership !== 'company');
+export const detailProjects = [...personalProjects, ...schoolProjects];

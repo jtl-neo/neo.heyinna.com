@@ -51,11 +51,16 @@ export default function About() {
                     </div>
                     <div>
                         <h3>在校成就</h3>
-                        <ul className="stack-list">
-                            {profile.achievements.map((item) => (
-                                <li key={item}>{item}</li>
-                            ))}
-                        </ul>
+                        {profile.achievements.map((group) => (
+                            <div className="fact" key={group.school}>
+                                <p className="fact-date">{group.school}</p>
+                                <ul className="stack-list">
+                                    {group.items.map((item) => (
+                                        <li key={item}>{item}</li>
+                                    ))}
+                                </ul>
+                            </div>
+                        ))}
                     </div>
                     <div className="span-row">
                         <h3>服務</h3>
