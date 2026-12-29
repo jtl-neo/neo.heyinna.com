@@ -32,8 +32,8 @@ const rawTimeline: TimelineEntry[] = [
     },
     // University projects
     {
-        date: '2020.01 - 2021.06',
-        sortDate: 202001,
+        date: '2020.11 - 2021.06',
+        sortDate: 202011,
         title: '大甲溪 AR 互動學習平台',
         category: 'project',
         link: 'dajia-stream-ar',
@@ -85,7 +85,7 @@ const rawTimeline: TimelineEntry[] = [
         date: '2024.05 - 2024.06',
         sortDate: 202405,
         title: '投稿第五屆台灣商業教育與管理研討會',
-        category: 'award',
+        category: 'project',
     },
     {
         date: '2024.06',
@@ -112,7 +112,7 @@ const rawTimeline: TimelineEntry[] = [
     {
         date: '2024.12 - 2025.02',
         sortDate: 202412,
-        title: '中臺灣燈會影像辨識互動裝置',
+        title: '2025 中臺灣燈會影像辨識互動裝置',
         category: 'project',
     },
     {
@@ -122,7 +122,7 @@ const rawTimeline: TimelineEntry[] = [
         category: 'project',
     },
     {
-        date: '2025.11 - now',
+        date: '2025.11 - 2026.02',
         sortDate: 202511,
         title: '智慧風速監控與人群密度感測系統',
         category: 'project',
@@ -130,7 +130,7 @@ const rawTimeline: TimelineEntry[] = [
     {
         date: '2025.11 - 2026.01',
         sortDate: 202511,
-        title: '2026 元宵燈會民政局燈區互動裝置',
+        title: '2026 中臺灣燈會民政局燈區互動裝置',
         category: 'project',
     },
     {
